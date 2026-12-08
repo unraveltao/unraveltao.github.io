@@ -93,8 +93,7 @@
   padding: 22px 28px 26px;
 }
 
-.personal-os-card-body h2,
-.personal-os-card-body h3 {
+.personal-os-card-body h2 {
   margin: 0;
   font-size: 1.35rem;
   font-weight: 600;
@@ -1299,32 +1298,4 @@ main {
   :root[data-theme='hacker'] .hero h1 {
     font-size: 76px;
   }
-}
-
-/* Homepage editorial sections: actual recent writing, not illustrated navigation cards. */
-.home-category-sections {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px 32px;
-  padding-top: 44px;
-}
-.home-category-section { min-width: 0; }
-.home-category-section .section-heading { margin-bottom: 8px; }
-.home-category-section[data-category='thinking'] h2 { color: var(--category-thinking); }
-.home-category-section[data-category='review'] h2 { color: var(--category-review); }
-.home-category-section[data-category='skill'] h2 { color: var(--category-skill); }
-.home-category-section[data-category='log'] h2 { color: var(--category-log); }
-.home-category-description, .home-category-empty {
-  margin: 0 0 16px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-.home-category-section .writing-row {
-  grid-template-columns: 48px minmax(0, 1fr) 17px;
-  gap: 12px;
-}
-.home-category-section .writing-row h3 { overflow-wrap: anywhere; }
-@media (max-width: 760px) {
-  .home-category-sections { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
