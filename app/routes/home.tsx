@@ -1,19 +1,20 @@
 import { Link } from 'react-router'
 import { GardenArt } from '~/components/GardenArt'
 import { Icon } from '~/components/Icon'
-import { PersonalOsCategories } from '~/components/PersonalOsCategories'
 import { PostRow } from '~/components/PostRow'
 import { ProjectFeature } from '~/components/ProjectFeature'
 import { getProjects, getPublishedPosts } from '~/lib/content'
+import { POST_CATEGORIES } from '~/lib/post-categories'
 import { pageMeta } from '~/lib/seo'
 import { SITE_NAME, SITE_REPO, SITE_TAGLINE } from '~/lib/site'
 
 export const meta = () => pageMeta({ path: '/' })
 
-/** 首页以Featured projects和人工Selected writing为入口，不用更新频率决定展示顺序。 */
+/** 首页按固定分类顺序展示近期文章，并保留代表项目与人工精选写作。 */
 export default function Home() {
   const projects = getProjects()
-  const posts = getPublishedPosts().filter((post) => post.featured)
+  const published = getPublishedPosts()
+  const posts = published.filter((post) => post.featured)
   const featured = projects[0]
 
   return (
@@ -54,20 +55,34 @@ export default function Home() {
         <span>EST. 2026</span>
       </div>
 
-      <section className="writing-section" aria-labelledby="home-categories-title">
-        <div className="section-heading">
-          <h2 id="home-categories-title"><span className="small-index">01</span>文章分类</h2>
-          <Link className="text-link" to="/personal-os/">Personal OS <Icon name="arrow" /></Link>
-        </div>
-        <PersonalOsCategories headingLevel={3} />
-      </section>
+      <div className="home-category-sections">
+        {POST_CATEGORIES.map((category) => {
+          const recent = published.filter((post) => post.category === category.slug).slice(0, 3)
+          return (
+            <section className="home-category-section" key={category.slug} data-category={category.slug} aria-labelledby={`home-${category.slug}-title`}>
+              <div className="section-heading">
+                <h2 id={`home-${category.slug}-title`}>
+                  <span className="small-index">{String(category.order).padStart(2, '0')}</span>{category.name}
+                </h2>
+                <Link className="text-link" to={`/personal-os/${category.slug}/`} aria-label={`View all ${category.name} articles`}>
+                  查看全部 <Icon name="arrow" />
+                </Link>
+              </div>
+              <p className="home-category-description">{category.description}</p>
+              {recent.length ? recent.map((post) => <PostRow key={post.slug} post={post} compact />) : (
+                <p className="home-category-empty">暂无已发布的文章。</p>
+              )}
+            </section>
+          )
+        })}
+      </div>
 
       <div className="home-content">
         <div>
           <section>
             <div className="section-heading">
               <h2>
-                <span className="small-index">02</span>代表项目
+                <span className="small-index">05</span>代表项目
               </h2>
               <Link className="text-link" to="/projects/">
                 All projects <Icon name="arrow" />
@@ -80,7 +95,7 @@ export default function Home() {
             <section className="writing-section">
               <div className="section-heading">
                 <h2>
-                  <span className="small-index">03</span>精选写作
+                  <span className="small-index">06</span>精选写作
                 </h2>
                 <Link className="text-link" to="/posts/">
                   All writing <Icon name="arrow" />
