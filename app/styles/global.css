@@ -93,7 +93,8 @@
   padding: 22px 28px 26px;
 }
 
-.personal-os-card-body h2 {
+.personal-os-card-body h2,
+.personal-os-card-body h3 {
   margin: 0;
   font-size: 1.35rem;
   font-weight: 600;

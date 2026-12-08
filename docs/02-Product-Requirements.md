@@ -10,7 +10,7 @@ The site is a personal homepage, project portfolio, and selected technical writi
 
 | URL | Purpose |
 |---|---|
-| `/` | Introduction, representative project, selected writing, and GitHub contact link |
+| `/` | Introduction, four article category links, representative project, selected writing, and GitHub contact link |
 | `/projects/` | Projects, sorted by `order` and then name |
 | `/projects/:slug/` | Project details |
 | `/posts/` | Published posts in reverse chronological order with category, title, publication date, and summary |
@@ -32,7 +32,7 @@ The primary navigation contains Home, Writing, Personal OS, and Projects. Search
 
 ### Homepage
 
-Show the personal introduction, the first project by configured order, and manually selected published writing, in that order. Do not add a separate project-featured field. At most one Post may be featured; hide the writing section when none is selected. GitHub is the current contact route. Do not show the example email address. There is no content-count or posting-frequency requirement.
+Show the personal introduction, the four linked Personal OS editorial categories, the first project by configured order, and manually selected published writing, in that order. Reuse the Personal OS category navigation and existing category routes; the homepage category section is independent of featured writing. Do not add a separate project-featured field. At most one Post may be featured; hide the writing section when none is selected. GitHub is the current contact route. Do not show the example email address. There is no content-count or posting-frequency requirement.
 
 ### Projects
 

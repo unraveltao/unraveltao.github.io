@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { GardenArt } from '~/components/GardenArt'
 import { Icon } from '~/components/Icon'
+import { PersonalOsCategories } from '~/components/PersonalOsCategories'
 import { PostRow } from '~/components/PostRow'
 import { ProjectFeature } from '~/components/ProjectFeature'
 import { getProjects, getPublishedPosts } from '~/lib/content'
@@ -53,12 +54,20 @@ export default function Home() {
         <span>EST. 2026</span>
       </div>
 
+      <section className="writing-section" aria-labelledby="home-categories-title">
+        <div className="section-heading">
+          <h2 id="home-categories-title"><span className="small-index">01</span>文章分类</h2>
+          <Link className="text-link" to="/personal-os/">Personal OS <Icon name="arrow" /></Link>
+        </div>
+        <PersonalOsCategories headingLevel={3} />
+      </section>
+
       <div className="home-content">
         <div>
           <section>
             <div className="section-heading">
               <h2>
-                <span className="small-index">01</span>代表项目
+                <span className="small-index">02</span>代表项目
               </h2>
               <Link className="text-link" to="/projects/">
                 All projects <Icon name="arrow" />
@@ -71,7 +80,7 @@ export default function Home() {
             <section className="writing-section">
               <div className="section-heading">
                 <h2>
-                  <span className="small-index">02</span>精选写作
+                  <span className="small-index">03</span>精选写作
                 </h2>
                 <Link className="text-link" to="/posts/">
                   All writing <Icon name="arrow" />

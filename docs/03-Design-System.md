@@ -179,7 +179,7 @@ The Writing archive uses a reverse-chronological vertical timeline. A fine theme
 
 ## 12. Personal OS column cards (2026-11-21)
 
-Show four linked cards in a two-column desktop grid, matching the Projects cards' restrained art-panel and text-panel treatment. The categories are Thinking, Review, Skill, and Log. Give each category a distinct stable seasonal color: Thinking/Spring green, Skill/Summer blue, Review/Autumn orange, and Log/Winter blue-gray. Each card has a quiet theme-aware grid illustration, a clear title, concise description, and a link to its published article list. Stack the cards in one column on narrow screens.
+Show four linked cards in a two-column desktop grid, matching the Projects cards' restrained art-panel and text-panel treatment. The categories are Thinking, Review, Skill, and Log. Give each category a distinct stable seasonal color: Thinking/Spring green, Skill/Summer blue, Review/Autumn orange, and Log/Winter blue-gray. Each card has a quiet theme-aware grid illustration, a clear title, concise description, and a link to its published article list. Stack the cards in one column on narrow screens. Reuse the same category cards on the homepage immediately after the introduction strip, before the representative project; use an H2 section heading and H3 card titles on Home.
 
 ## 13. Reading preferences and contact links
 
