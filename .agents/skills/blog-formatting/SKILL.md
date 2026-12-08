@@ -1,9 +1,9 @@
 ---
 name: blog-formatting
-description: Apply consistent numbered section headings to Notion and GitHub blog articles without rewriting their content.
+description: Apply consistent headings, diagrams, callouts and cross-platform formatting to Notion and GitHub blog articles without rewriting their content.
 ---
 
-# Blog Formatting V1.0
+# Blog Formatting V1.1
 
 适用：Notion Blog Articles 与 GitHub 博客文章的编写、归档、排版和格式迁移。不负责内容改写、发布审批或状态变更。
 
@@ -14,10 +14,18 @@ description: Apply consistent numbered section headings to Notion and GitHub blo
 - 不修改代码围栏内的文本、引用、图片、链接、文章标题、slug、日期、分类、标签、发布状态及其他元数据。
 - 若标题变更影响已有锚点链接，先核查并保留链接可用性；无法安全迁移时报告例外，不擅自重写内容。
 
+## 图示与排版补充
+- 仅在能够改善理解时使用图示、表格和 Callout；不为装饰增加复杂性。简单对比优先表格，流程或结构可使用 Mermaid，需稳定静态展示时优先 SVG。
+- SVG 使用可读文字、合理留白与对比度，保留原图与可编辑源（如存在）；不引用临时或私有文件链接作为公开资源。
+- Mermaid 在目标站点确认渲染支持后使用；不支持时保留原始源码并提供静态图或文字替代，不能假装渲染成功。
+- Callout 用于提示、警告、注意或关键补充，按语义选择样式。Notion 使用原生 Callout；GitHub 博客使用主题已支持的语法，未确认支持时降级为普通引用，保留文字及语义。
+- 表格保持简洁，避免过宽；检查移动端可读性。图示提供简短说明，必要时提供文字替代。
+- 不批量重排已发布文章；新增图示、转换块类型或改变内容须有相应任务授权。迁移时检查图片、相对路径、链接、代码块和实际渲染；无法验证时报告，不声称已通过。
+
 ## 执行
-1. 读取正式规范及目标文章，确定真实主章节；仅修改标题行。
-2. 每篇独立连续编号；对已符合规范的文章不写入。
-3. 对比修改前后，确认除了目标标题（及必要的锚点兼容调整）外没有变化；保留原始 Markdown/Notion 块类型。
+1. 读取正式规范及目标文章，确定真实主章节和授权范围；仅修改标题行或明确授权的排版元素。
+2. 每篇独立连续编号；对已符合规范的文章不写入；按需检查图示和跨平台兼容性。
+3. 对比修改前后，确认除了目标排版元素（及必要的兼容调整）外没有变化；保留原始 Markdown/Notion 块类型。
 4. 写入目标平台后回查，报告修改、跳过和失败数量；不声称未经执行的构建或部署成功。
 
 ## 同步
