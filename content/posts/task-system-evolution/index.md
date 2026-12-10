@@ -2,7 +2,7 @@
 title: "任务系统的演化：从一张纸出发，再回归一张纸"
 summary: "从纸质清单、三层任务体系到 Notion 和 Google Tasks，记录个人任务管理方式的演化，以及建立、简化体系的过程价值。"
 date: 2026-12-07
-category: log
+category: review
 tags: [productivity]
 draft: false
 ---
