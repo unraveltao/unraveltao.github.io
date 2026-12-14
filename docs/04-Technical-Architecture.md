@@ -94,3 +94,9 @@ The figures below describe specific past revisions. They are retained as history
 - **2026-11-22 — Reading preferences and contact page:** Added a static `/contact/` route with account data maintained outside content collections, plus persisted reading typography settings independent of the six color themes.
 - **2026-11-22 — Markdown-first Posts:** Migrated the published Hello World Post to `index.md`, kept `.mdx` as a compatibility extension, and made the schema and validator accept exactly one of the two formats.
 
+
+## Digital Garden review experience
+
+The complete Digital Garden V3.1 review experience is available at `/garden/` in the built site: scenes and sound, Writing, project pages, search, reading controls, footer contact, and the public OpenMemory timeline. The current homepage, canonical article and project routes, RSS, and sitemap are preserved. The Garden routes are review-only, use page fragments within `/garden/`, and are marked noindex. Use the existing routes for durable links.
+
+The adapter in `scripts/garden-preview.mjs` takes only records whose canonical HTML was actually prerendered, so it follows the existing publication rule and ships no draft or future article bodies in the Garden catalog. The catalog and scene bundle are generated in the existing build; never commit a content snapshot or a local archive. The timeline reads the separately published OpenMemory index and body on demand. No publisher files or private journals belong in this project.

@@ -16,6 +16,7 @@ import { readdir, readFile, writeFile, copyFile, stat } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { writeGardenPreview } from './garden-preview.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const CLIENT = join(ROOT, 'build', 'client')
@@ -35,7 +36,7 @@ async function collectHtml(dir = CLIENT, out = []) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name)
     if (entry.isDirectory()) {
-      if (entry.name === 'assets' || entry.name === 'static') continue
+      if (entry.name === 'assets' || entry.name === 'static' || full === join(CLIENT, 'garden')) continue
       await collectHtml(full, out)
     } else if (entry.name.endsWith('.html')) {
       out.push(full)
@@ -149,6 +150,7 @@ async function main() {
   const inlined = await inlineCss(htmlFiles)
   const rssCount = await writeRss(htmlFiles)
   const urlCount = await writeSitemap(htmlFiles)
+  await writeGardenPreview(ROOT, CLIENT, htmlFiles)
 
   const size = (await stat(join(CLIENT, 'index.html'))).size
   console.log(

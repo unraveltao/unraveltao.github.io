@@ -38,6 +38,9 @@ export default function Home() {
             <Link className="text-link" to="/posts/">
               Read selected writing <Icon name="out" />
             </Link>
+            <a className="text-link" href="/garden/">
+              Try Digital Garden <Icon name="out" />
+            </a>
           </div>
         </div>
         <GardenArt />

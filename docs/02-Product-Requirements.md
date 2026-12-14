@@ -91,3 +91,7 @@ Velite schema failures stop the build. Cross-file checks cover duplicate series 
 
 `pnpm test` and `pnpm build` must pass. At 375px, pages must not scroll horizontally; keyboard users must be able to operate navigation and primary interactions. First-screen JavaScript must remain below 130KB gzip; measurement history is in [Technical Architecture](04-Technical-Architecture.md), and Lighthouse scores need a fresh measurement. Verify readable content, correct links and canonicals, RSS exclusion of Projects and unpublished content, a 301 for missing trailing slashes, and a 404 for unknown paths in the static preview.
 
+
+## Digital Garden review
+
+The existing home page offers an opt-in Digital Garden experience. Its complete visual and reading flow is available for review without redirecting readers or changing the current URL or publishing workflow.
