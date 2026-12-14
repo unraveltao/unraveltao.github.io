@@ -1,50 +1,29 @@
-# Content Validation Tests
+# Verification guide
 
-`pnpm test` runs the `*.test.mjs` files in this directory with Node's built-in `node:test`. The suite has no extra test-framework dependency.
+Run from the repository root with Node.js 22 and pnpm 9. [Maintenance and release steps](../docs/07-Maintenance.md) cover the full workflow.
 
-## Current coverage
+| Command | Coverage |
+|---|---|
+| `pnpm test` | Node tests for content rules, Garden behavior, local documentation links and decision records |
+| `pnpm validate` | Post source selection and cross-file frontmatter rules |
+| `pnpm build` | Content processing, validation, type checks, prerendering, postbuild and the output check |
+| `pnpm verify:site` | Recheck the existing `build/client/` without rebuilding or contacting external services |
+| `pnpm preview` | Serve the built site on port 4321 for manual browser checks |
 
-```text
-tests/
-├── README.md
-└── content-rules.test.mjs
-```
+## Test ownership
 
-`content-rules.test.mjs` covers the pure functions in `scripts/lib/content-rules.mjs`: scalar frontmatter parsing, series existence, duplicate series order, featured-post count, and update dates.
+- [Content rules](content-rules.test.mjs) cover parsing, registered series, duplicate order, featured count and date order. Keep the own-property regression case. Inherited keys such as `constructor` must never pass as registered series.
+- [Garden tests](garden-preview.test.mjs) cover catalog filtering, preserved metadata, synchronous initialization, automatic key motion and event sequences. These tests do not render GPU frames or measure audible latency.
+- [Documentation tests](documentation.test.mjs) check relative inline file links in project Markdown and numbered ADRs in the decision log. External URLs, anchors and prose accuracy require human review.
+- [Output verification](../scripts/verify-site.mjs) compares generated Post and Project paths with the catalog. It checks direct canonical URLs, stylesheet assets, sitemap entries, Garden startup files, thumbnail fallbacks and up to 20 recent Post links in RSS. The expected catalog comes from the prerendered tree. The check cannot detect an omission shared by both the prerender and the catalog.
 
-Tests use inline objects rather than reading the content tree. This keeps each case focused on the rule under test; disk access belongs to `scripts/validate-content.mjs`.
+Keep the Node test glob quoted so Node expands it consistently on Windows. Use focused regression tests for new failure cases. The prebuild test suite must run without generated content.
 
-## Why the suite is small
+## Browser smoke test
 
-This is a static site without a server API or persistent runtime state. Most content correctness is checked by:
+1. At 375px and desktop widths, use keyboard navigation and check for horizontal overflow. Open a Post from the Garden and by direct URL, then check the console for hydration errors.
+2. Switch through all six themes. In a workspace, use Space and Enter with the canvas focused. Check sound opt-in, pause, muted reading and static fallback. Check that reduced motion starts paused.
+3. Open Open Memory, test Retry with the journal origin unavailable and confirm Writing still works. Check reading preferences after a reload and the Contact dialog in the footer.
+4. Check a missing trailing slash redirects, an unknown URL returns 404 and a direct page returns to the Garden through its brand link.
 
-1. Velite schema validation, which stops the build on invalid fields.
-2. `scripts/validate-content.mjs`, which checks cross-file rules.
-3. `pnpm build`, which exercises route generation and static output, RSS, and sitemap generation.
-
-The unit tests focus on pure validation logic that is not fully covered by those build checks. They test the guardrails themselves, not the whole website.
-
-## Prototype-chain regression
-
-`checkSeriesExists` must use an own-property check. A previous implementation used `key in registry`, which allowed values such as `constructor`, `toString`, `hasOwnProperty`, and `__proto__` to pass through the prototype chain. `Object.hasOwn` prevents this regression.
-
-Do not change the implementation back to `in`; the regression case exists to prevent that specific bug.
-
-## Test command
-
-```bash
-pnpm test
-```
-
-The package script runs `node --test "tests/**/*.test.mjs"`. Keep the glob quoted so Node expands it consistently on Windows. Running `node --test tests` can treat the directory as a module entry point on Node 22 for Windows and fail with `MODULE_NOT_FOUND`.
-
-## What is not tested here
-
-- Visual appearance: inspect the site at 375px and desktop widths, and check all themes manually.
-- Lighthouse scores: they vary by environment. Product acceptance criteria are in [Product Requirements](../docs/02-Product-Requirements.md).
-- React Router internals: a successful production build is the current integration check.
-- Generated-file existence as a separate smoke test: add this only if build complexity makes the current checks insufficient.
-
-## When to add coverage
-
-Add focused tests when a validation rule has needed a temporary exception, the same bug has recurred, or publication filtering and project sorting in `app/lib/content.ts` or `app/lib/publish.ts` change. If testing typed logic requires extracting a pure function, prefer that over adding a framework dependency for a small suite.
+Record which environments were actually tested. Browser emulation cannot establish physical device performance, speaker timing or visual approval.

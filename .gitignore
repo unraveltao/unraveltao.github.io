@@ -8,3 +8,6 @@ build/
 .workbuddy-ai/
 .DS_Store
 *.tmp.mjs
+
+# Velite fingerprints local article images during content generation.
+/public/static/*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].*

@@ -2,9 +2,9 @@
 
 ## Project boundaries
 
-- This repository is a static personal website built with Vite 7, React Router 7, and Velite. Content and page code are separate.
+- This repository is a static personal website built with Vite 8, React Router 7, and Velite. Content and page code are separate.
 - The only content entities are Post and Project. Posts use `content/posts/<slug>/index.md`; legacy `.mdx` Posts remain readable during migration. Projects use `content/projects/<slug>/index.mdx`. Methods and related writing use Post plus Series; do not add another content collection.
-- `app/` contains routes, components, shared logic, and styles. `public/` contains site-wide assets. `scripts/` and `tests/` contain build and content validation code.
+- `garden-experience/` contains the production homepage, scene modules and media. `app/` contains routes, components, shared logic, and styles. `public/` contains site-wide assets. `scripts/` and `tests/` contain build and content validation code.
 - `.velite/`, `.react-router/`, and `build/` are generated directories. Do not edit them by hand.
 
 ## Content rules
@@ -33,11 +33,10 @@ pnpm build
 pnpm preview
 ```
 
-`pnpm build` includes content validation and TypeScript checks. For page changes, also inspect narrow layouts, keyboard operation, theme display, and trailing-slash URLs. Do not claim checks that were not run.
+`pnpm build` includes content validation, TypeScript checks and `pnpm verify:site`. Use `pnpm preview` for the built Garden. `pnpm dev` serves the underlying React pages. For page changes, also inspect narrow layouts, keyboard operation, theme display, and trailing-slash URLs. Do not claim checks that were not run.
 
 The release branch is `main`; `.github/workflows/deploy.yml` deploys the site. Review and stage only files for the current task. Never force-push, use `--no-verify`, or overwrite another person's work. If GitHub HTTPS connectivity fails, use the established SSH remote:
 
 ```bash
 git push git@github.com:unraveltao/unraveltao.github.io.git main
 ```
-

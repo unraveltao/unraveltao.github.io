@@ -1,5 +1,7 @@
 # Design System
 
+> **Production homepage** · See [Digital Garden V4.0](#digital-garden-v40-homepage) and [ADR-0015](adr/0015-digital-garden-homepage.md) for the current experience.
+>
 > **Status:** This document preserves the visual specification recorded on 2026-10-31. It is an historical design target, not a verified description of the current UI. The implementation uses six themes and styles spread across `app/styles/garden.css`, `app/styles/garden-themes.css`, and `app/styles/global.css`; those files do not match every token and component rule below. Reconcile the specification with the site during the planned UI review before treating any value here as current.
 >
 > The original visual identity decision is [ADR-0003](./adr/0003-visual-identity.md). Updates recorded on 2026-11-02 and 2026-11-09 are retained in the relevant sections below.
@@ -193,6 +195,6 @@ Show four linked cards in a two-column desktop grid, matching the Projects cards
 
 ## Digital Garden V4.0 homepage
 
-The desktop hero pairs the interactive scene with a short introduction. On small screens the text comes first. Three recent articles and three project cards lead into the reading and project views. Contact lives in the footer.
+The desktop hero pairs the interactive scene with a short introduction. On small screens the text comes first. Up to three recent articles and the ordered project cards lead into the reading and project views. Contact lives in the footer.
 
 The Geeker workspace uses silver surfaces, blue projection light and a shield. Hacker uses a walnut bench, a green terminal and a red pixel bug. Each physical key moves down and rebounds with a brief local highlight. Signal states include text so the color change is optional for understanding the demo. Respect reduced motion and use the matching static scene when WebGL 2 is unavailable. Homepage theme tokens live in `garden-experience/style.css`.
