@@ -94,3 +94,15 @@ The figures below describe specific past revisions. They are retained as history
 - **2026-11-22 — Reading preferences and contact page:** Added a static `/contact/` route with account data maintained outside content collections, plus persisted reading typography settings independent of the six color themes.
 - **2026-11-22 — Markdown-first Posts:** Migrated the published Hello World Post to `index.md`, kept `.mdx` as a compatibility extension, and made the schema and validator accept exactly one of the two formats.
 
+
+## Digital Garden homepage
+
+The Digital Garden V4.0 experience is the default built homepage. The postbuild step replaces only the homepage shell, retains public description/social metadata and the canonical home URL, and provides no-script links to the existing Writing, Projects and Personal OS routes. The original canonical article, project and archive URLs, RSS and sitemap remain available; articles opened inside the Garden use its reading UI. The earlier `/garden/` preview URL remains a noindex compatibility entry, not a second indexed homepage.
+
+The adapter in `scripts/garden-preview.mjs` takes only records whose canonical HTML was actually prerendered, so it follows the existing publication rule and ships no draft or future article bodies in the Garden catalog. The catalog and scene bundle are generated in the existing build; never commit a content snapshot or a local archive. The timeline reads the separately published OpenMemory index and body on demand. No publisher files or private journals belong in this project.
+
+The build concatenates `garden-experience/studio/{model,track,gpu}.js` and `garden-experience/workshop.js` into the on-demand WebGL 2 workshop. A single clock drives key geometry, Canvas display textures and Web Audio events. The two workshop WebP files serve as fallback frames. Home reuses the synchronous theme initializer and storage key from the existing site. The React routes keep their hydration behavior.
+
+Use `pnpm build` followed by `pnpm preview` to inspect the integrated homepage. The development server renders the underlying React home before postbuild. Check both workshop themes, direct links, the journal and the canonical feeds. Run `pnpm test` for catalog, shell and key timeline checks.
+
+On direct React routes the postbuild step retains the stylesheet link alongside the inlined CSS. Removing that link triggered a React hydration mismatch. The browser may now request the cacheable stylesheet on first visit. The Garden shell uses its own stylesheet.

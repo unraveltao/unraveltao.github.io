@@ -24,7 +24,7 @@ export function Header() {
 
   return (
     <header className="site-header shell">
-      <Link className="brand" to="/" aria-label={`${SITE_NAME} home`}>
+      <Link className="brand" to="/" reloadDocument aria-label={`${SITE_NAME} home`}>
         <span className="monogram" aria-hidden="true">
           u<span>.</span>
         </span>

@@ -7,7 +7,7 @@ export function Footer() {
 
   return (
     <footer className="site-footer shell">
-      <Link className="footer-brand" to="/">
+      <Link className="footer-brand" to="/" reloadDocument>
         A little more curious. A little more capable.
       </Link>
       <div>
