@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { runInNewContext } from 'node:vm'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { gardenCatalog, gardenHome } from '../scripts/garden-preview.mjs'
@@ -38,3 +40,37 @@ test('the default home keeps public metadata and uses Garden assets without redi
   assert.match(html, /<noscript>/)
   assert.doesNotMatch(html, /noindex|old.js|>OLD</)
 })
+
+test('Garden carries theme initialization and feed discovery into the public shell', () => {
+  const html = gardenHome(
+    '<head><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"></head>',
+    '<head><link rel="alternate" href="/rss.xml"><script>document.documentElement.dataset.theme="winter"</script></head>',
+  )
+  assert.match(html, /document.documentElement.dataset.theme/)
+  assert.match(html, /href="\/rss.xml"/)
+})
+
+for (const dark of [true, false]) {
+  test((dark ? 'Hacker' : 'Geeker') + ' types, signals, repairs, and releases its keys', () => {
+    const source = ['model', 'track'].map(file =>
+      readFileSync(new URL('../garden-experience/studio/' + file + '.js', import.meta.url), 'utf8')
+    ).join('\n')
+    const { build, performanceTrack } = runInNewContext(source + '\n;({ build, performanceTrack })')
+    const { keys } = build(dark)
+    const events = []
+    const track = performanceTrack(keys, dark, (token, pan) => {
+      assert.ok(Number.isFinite(pan))
+      events.push(token)
+    })
+    for (let i = 0; i < 1200 && !track.state().done; i++) track.advance(1 / 60)
+    assert.deepEqual(events.filter(x => ['Enter', 'alert', 'done'].includes(x)), ['Enter', 'alert', 'Enter', 'done'])
+    assert.equal(track.state().line, dark ? 'repair(frame08)' : 'isolate(node07)')
+    for (let i = 0; i < 30; i++) track.advance(1 / 60)
+    assert.ok(track.motion.every(n => n === 0))
+    track.start('signal')
+    assert.equal(events.at(-1), 'alert')
+    track.start('keys')
+    for (let i = 0; i < 360 && !track.state().done; i++) track.advance(1 / 60)
+    assert.equal(track.state().line, dark ? 'trace loop' : 'audit flow')
+  })
+}

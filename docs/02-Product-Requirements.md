@@ -92,6 +92,8 @@ Velite schema failures stop the build. Cross-file checks cover duplicate series 
 `pnpm test` and `pnpm build` must pass. At 375px, pages must not scroll horizontally; keyboard users must be able to operate navigation and primary interactions. First-screen JavaScript must remain below 130KB gzip; measurement history is in [Technical Architecture](04-Technical-Architecture.md), and Lighthouse scores need a fresh measurement. Verify readable content, correct links and canonicals, RSS exclusion of Projects and unpublished content, a 301 for missing trailing slashes, and a 404 for unknown paths in the static preview.
 
 
-## Digital Garden review
+## Digital Garden homepage
 
 Digital Garden is the default homepage. The interactive experience does not offer a switch back to a classic homepage. Existing direct article, project, and archive URLs and the publishing workflow remain stable.
+
+The workshop keyboard types automatically when motion is enabled. Select the keyboard for a short input or the projector for a demonstration. With the canvas focused, Space and Enter trigger those actions and the arrow keys rotate the view. Sound requires an explicit opt-in. Opening an article or hiding the tab pauses the scene. The public journal spans today and the previous nine calendar days in Shanghai.

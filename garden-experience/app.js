@@ -3,13 +3,12 @@ const assetBase=new URL('./',document.currentScript.src);
 const asset=name=>new URL(name,assetBase).href;
 const $=id=>document.getElementById(id),one=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const read=k=>{try{return localStorage.getItem('lab.'+k)}catch{}},write=(k,v)=>{try{localStorage.setItem('lab.'+k,v)}catch{}};
+const read=k=>{try{return localStorage.getItem(k==='theme'?'theme':'lab.'+k)}catch{}},write=(k,v)=>{try{localStorage.setItem(k==='theme'?'theme':'lab.'+k,v)}catch{}};
 const names=['spring','summer','autumn','winter','geeker','hacker'],labels=['Spring','Summer','Autumn','Winter','Geeker','Hacker'];
-const colors=['#91b65f','#267b51','#d27436','#abc5da','#bb8e61','#163f40'];
 const clocks=['morning','day','sunset','night','auto'],clockName=['Morning','Afternoon','Sunset','Night'];
 const params=new URLSearchParams(location.search);
 function choice(k,keys,fallback){return [params.get(k),read(k)].find(v=>keys.includes(v))||fallback}
-let theme=choice('theme',names,'spring'),mode=choice('time',clocks,'auto'),atHome=false,inView=true;
+let theme=choice('theme',names,document.documentElement.dataset.theme||'spring'),mode=choice('time',clocks,'auto'),atHome=false,inView=true;
 let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,wind=1,scene,kind,revision=0,book,archive;
 let volume=read('volume')===null?.55:Math.max(0,Math.min(1,Number(read('volume'))||0));
 const stage=$('stage'),root=document.documentElement,sound=window.gardenSound;
@@ -25,7 +24,7 @@ function script(name){
  });return loaded[name]
 }
 const get=async path=>{const res=await fetch(path);if(!res.ok)throw Error('Unavailable '+path);return res};
-const options=()=>({theme,time:light(),wind,playing:playing&&atHome&&inView&&!document.hidden,onLink:visit,toggle:toggleMotion,ripple:()=>sound.ripple()});
+const options=()=>({theme,time:light(),wind,playing:playing&&atHome&&inView&&!document.hidden,onLink:visit,stroke:(key,pan)=>sound.stroke(key,pan),paused:()=>notify('Press Play to animate the workshop.'),toggle:toggleMotion,ripple:()=>sound.ripple()});
 function visit(name){
  if(stage.classList.contains('focus'))expand(false);
  if(name==='resume'){
@@ -47,7 +46,7 @@ async function showScene(){
  if(kind===next&&scene){sync();return}
  scene?.destroy();scene=undefined;kind=next;
  const canvas=document.createElement('canvas');canvas.id='view';canvas.tabIndex=0;
- canvas.setAttribute('aria-label',next==='garden'?'Drag to look around. Book opens writing. Tree opens Personal OS. Tap water for ripples.':'Drag to look around. Open projects from the screen or Open Memory from the notebook.');
+ canvas.setAttribute('aria-label',next==='garden'?'Drag to look around. Book opens writing. Tree opens Personal OS. Tap water for ripples.':'Drag or use arrows to rotate. Space plays the keyboard. Enter activates the hologram. Display opens projects, notebook opens Open Memory.');
  $('view').replaceWith(canvas);one('.tools').hidden=false;
  try{
   if(next==='garden'){
@@ -57,7 +56,8 @@ async function showScene(){
    canvas.addEventListener('webglcontextlost',e=>{if(canvas.isConnected&&kind==='garden'){e.preventDefault();fallback()}});
   }else{
    await script('workshop');if(seq!==revision)return;
-   scene=window.makeWorkshop(canvas,options())
+   scene=window.makeWorkshop(canvas,options());
+   canvas.addEventListener('webglcontextlost',e=>{if(canvas.isConnected&&kind==='workshop'){e.preventDefault();fallback()}})
   }
  }catch(err){if(seq===revision){console.warn(err.message);fallback()}}
  function fallback(){
@@ -74,7 +74,7 @@ function paint(){
  $('light').value=mode;
  one('#intro .eyebrow').textContent=workshop()?'DIGITAL WORKSHOP':'DIGITAL GARDEN';
  one('#intro h1').innerHTML=workshop()?'Build with <i>Curiosity</i>':'Let Ideas <i>Grow</i>';
- one('.hint').textContent=workshop()?'Drag to rotate · Select the display or notebook':'Drag to look around · Try the book, tree or pond';
+ one('.hint').textContent=workshop()?'Drag to rotate · Tap the keys or hologram':'Drag to look around · Try the book, tree or pond';
  all('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.choice===theme));
  syncSound();showScene()
 }
@@ -83,7 +83,7 @@ function saveTheme(){
  u.searchParams.set('theme',theme);u.searchParams.set('time',mode);
  history.replaceState(null,'',u);write('theme',theme);write('time',mode);paint()
 }
-$('seasons').innerHTML=names.map((n,i)=>'<button data-choice="'+n+'"><i style="--swatch:'+colors[i]+'"></i>'+labels[i]+'</button>').join('');
+$('seasons').innerHTML=names.map((n,i)=>'<button data-choice="'+n+'"><i></i>'+labels[i]+'</button>').join('');
 all('[data-choice]').forEach(b=>b.onclick=()=>{theme=b.dataset.choice;saveTheme();$('palette').close()});
 $('settings').onclick=$('switcher').onclick=()=>{$('settings').setAttribute('aria-expanded',true);$('palette').showModal()};
 $('palette').onclose=()=>$('settings').setAttribute('aria-expanded',false);
@@ -103,7 +103,7 @@ function syncSound(){
  $('sound').setAttribute('aria-pressed',String(enabled));
  $('sound').title=enabled?'Mute sound':'Enable sound';$('sound').setAttribute('aria-label',$('sound').title);
  $('ambience').textContent=enabled?'Sound on':'Sound off';
- $('sound-note').textContent=atHome?['Leaves and running water','Summer insects','Falling leaves','Soft winter wind','Studio hum and keys','Quiet server fans'][names.indexOf(theme)]:'Sound is paused while reading.';
+ $('sound-note').textContent=atHome?['Leaves and running water','Summer insects','Falling leaves','Soft winter wind','Crisp keys and security chimes','Mechanical switches and server fans'][names.indexOf(theme)]:'Sound is paused while reading.';
  sound.update({theme,time:light(),volume,active:atHome&&!document.hidden})
 }
 $('volume').oninput=e=>{volume=Number(e.target.value)/100;write('volume',volume);syncSound()};

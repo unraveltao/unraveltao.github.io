@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 const scenes = ['terrain', 'meadow', 'tree', 'bench', 'light', 'viewer']
 const files = [
-  'index.html', 'app.js', 'journals.js', 'style.css', 'workshop.js', 'sound.js',
+  'index.html', 'app.js', 'journals.js', 'style.css', 'sound.js',
   'sky.bin', 'spring.webp', 'summer.webp', 'autumn.webp', 'winter.webp',
   'geeker.webp', 'hacker.webp', 'atlas.jpg', 'lattice.jpg', 'skills.jpg',
 ]
@@ -35,9 +35,18 @@ export function gardenHome(template, prerendered) {
     .map(([tag]) => tag)
     .filter(tag => /(?:name="(?:description|twitter:[^"]+)"|property="og:[^"]+")/i.test(tag))
     .join('')
+  const links = [...head.matchAll(/<link\s+[^>]+>/gi)]
+    .map(([tag]) => tag)
+    .filter(tag => /rel="(?:alternate|icon|apple-touch-icon|sitemap)"/i.test(tag))
+    .join('')
+  // Reuse the synchronous theme initialization from app/root.tsx without
+  // loading the React bundle or changing the direct routes' hydration.
+  const init = [...head.matchAll(/<script>([\s\S]*?)<\/script>/gi)]
+    .find(([, body]) => body.includes('document.documentElement.dataset.theme'))?.[1]
   const fallback = '<noscript><p>JavaScript is needed for the interactive garden.</p><p><a href="/posts/">Writing</a> · <a href="/projects/">Projects</a> · <a href="/personal-os/">Personal OS</a></p></noscript>'
   return template
-    .replace('<meta name="robots" content="noindex,nofollow">', kept)
+    .replace('<meta name="robots" content="noindex,nofollow">', () => kept + (init ? '<script>(()=>{' + init + '})()</script>' : ''))
+    .replace('<link rel="icon" href="data:,">', () => links)
     .replace(/(href|src)="\.\//g, '$1="/garden/')
     .replace('</body>', fallback + '</body>')
 }
@@ -56,6 +65,9 @@ export async function writeGardenPreview(root, client, existingHtmlFiles) {
     isPrerendered: (section, slug) => rendered.has(join(client, section, slug, 'index.html')),
   })
   const parts = await Promise.all(scenes.map(name => readFile(join(source, 'scene', name + '.js'), 'utf8')))
+  const studio = await Promise.all(['studio/model', 'studio/track', 'studio/gpu', 'workshop']
+    .map(name => readFile(join(source, name + '.js'), 'utf8')))
+  const workshop = ["(function(){'use strict';", ...studio, '})();'].join('\n')
   const runtime = [
     "'use strict';",
     'window.makeGarden=function(canvas,options,bakedSky){',
@@ -69,6 +81,7 @@ export async function writeGardenPreview(root, client, existingHtmlFiles) {
   await Promise.all([
     ...files.map(file => copyFile(join(source, file), join(target, file))),
     writeFile(join(target, 'garden.js'), runtime),
+    writeFile(join(target, 'workshop.js'), workshop),
     writeFile(join(target, 'content.json'), JSON.stringify(catalog)),
   ])
   const home = join(client, 'index.html')

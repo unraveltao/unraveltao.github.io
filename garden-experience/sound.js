@@ -20,7 +20,7 @@
 
   function init() {
     const Context = window.AudioContext || window.webkitAudioContext;
-    ctx = new Context({ latencyHint: 'playback' });
+    ctx = new Context({ latencyHint: 'interactive' });
     master = ctx.createGain();
     master.gain.value = 0;
     tone = ctx.createBiquadFilter();
@@ -98,14 +98,7 @@
       }
       return random(3, 8);
     },
-    geeker(bus, at, pan) {
-      for (let i = 0; i < 2; i++) {
-        const start = at + i * .124;
-        accent(bus, breeze(1100, 2), start, .035, .005, .068, pan);
-        accent(bus, sine(random(215, 265)), start, .009, .003, .073, pan, 132);
-      }
-      return random(18, 42);
-    }
+
   };
 
   function beginScene(name) {
@@ -144,9 +137,9 @@
         schedule(details[name](bus, ctx.currentTime + .04, random(-.55, .55)));
       }, delay * 1000);
     }
-    schedule(name === 'geeker' ? random(10, 22) : random(.8, 2.4));
+    schedule(random(.8, 2.4));
     return {
-      name,
+      name, bus,
       stop() {
         clearTimeout(timer);
         const now = ctx.currentTime;
@@ -192,7 +185,59 @@
     }
   }
 
+  // Short modal resonances excited by a bottom-out, case knock and return.
+  // Each variant is synthesized once and replayed with modest pitch variation.
+  const banks = new Map();
+  function keySample(dark, token) {
+    const shape = token === ' ' ? 'bar' : token === 'Enter' ? 'return' : token === 'Back' ? 'erase' : 'alpha';
+    const variant = Math.floor(Math.random()*3);
+    const id = [dark, shape, variant].join('/');
+    if (banks.has(id)) return banks.get(id);
+    const rate = ctx.sampleRate;
+    const buffer = ctx.createBuffer(1, Math.ceil(rate*.153), rate);
+    const samples = buffer.getChannelData(0);
+    const scale = (dark ? .84 : 1.14) * [1,.957,1.057][variant] *
+      ({bar:.66,return:.79,erase:1.08,alpha:1})[shape];
+    const modal = [[194,.033,.19],[412,.021,.17],[913,.011,.108],[2060,.008,.081],[3960,.007,.035]];
+    function impulse(start, gain, tune) {
+      const from = Math.floor(start*rate);
+      let prev = 0;
+      for (let i=from;i<samples.length;i++) {
+        const t=(i-from)/rate;
+        let amp = 0;
+        for(const [hz,life,level] of modal){
+          amp+=level*Math.sin(2*Math.PI*t*hz*scale*tune)*Math.exp(-t/life);
+        }
+        const noise=random(-1,1);
+        amp+=(noise-.48*prev)*.29*Math.exp(-t/.0043);
+        prev=noise;
+        samples[i]+=gain*amp*Math.min(1,t*9800);
+      }
+    }
+    impulse(0, dark?.84:.68, 1);
+    if(shape==='bar'||shape==='return')impulse(.005,.37,1.27);
+    impulse(.064+variant*.006,.235,1.47);
+    banks.set(id,buffer);
+    return buffer;
+  }
+  function stroke(token,pan=0){
+    if (!scene || !audible() || ctx.state!=='running' || !['geeker','hacker'].includes(theme)) return;
+    const at=ctx.currentTime+.003, dark=theme==='hacker';
+    if(token==='alert'||token==='done'){
+      const alert=token==='alert';
+      const pitches=alert?(dark?[480,322]:[689,554]):(dark?[430,645]:[740,1109]);
+      pitches.forEach((pitch,i)=>accent(scene.bus,sine(pitch),at+i*.108,.031,.006,.24,pan,pitch*.998));
+    }else{
+      const src=ctx.createBufferSource();
+      src.buffer=keySample(dark,token);src.playbackRate.value=random(.976,1.028);
+      const gain=channel(src,scene.bus,pan);
+      gain.value=random(.51,.64);
+      src.start(at);
+    }
+  }
+
   window.gardenSound = {
+    stroke,
     get enabled() { return enabled; },
     async enable() {
       try {

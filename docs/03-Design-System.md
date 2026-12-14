@@ -191,3 +191,8 @@ Show four linked cards in a two-column desktop grid, matching the Projects cards
 - Article properties align in labeled rows. Add a small muted inline vector icon before each property label. Show Category as a colored pill, Published At, and Summary; do not expose the internal draft/published status. Keep draft filtering as a publishing rule only.
 - Use the same category color tokens on article labels, Personal OS cards, and category page headings. Do not change the category-to-season mapping when the visitor changes the site color theme.
 
+## Digital Garden V4.0 homepage
+
+The desktop hero pairs the interactive scene with a short introduction. On small screens the text comes first. Three recent articles and three project cards lead into the reading and project views. Contact lives in the footer.
+
+The Geeker workspace uses silver surfaces, blue projection light and a shield. Hacker uses a walnut bench, a green terminal and a red pixel bug. Each physical key moves down and rebounds with a brief local highlight. Signal states include text so the color change is optional for understanding the demo. Respect reduced motion and use the matching static scene when WebGL 2 is unavailable. Homepage theme tokens live in `garden-experience/style.css`.

@@ -86,7 +86,7 @@ h2{font-size:28px;gap:9px}h2 a,h2 i,.row em,time{font-size:13px}
 [data-theme=summer]{--ink:#123a33;--green:#29714c;--paper:#f5f8ed;--glow:#ffffea}
 [data-theme=autumn]{--ink:#462915;--green:#a3421b;--paper:#fcf4e6;--glow:#ffead1}
 [data-theme=winter]{--ink:#193448;--green:#3f637f;--paper:#eaf1fa;--glow:#f6faff}
-[data-theme=geeker]{--ink:#2a322c;--green:#a05128;--paper:#f6f2e9;--glow:#fff7e8;--serif:"Segoe UI",Arial,sans-serif}
+[data-theme=geeker]{--ink:#152b45;--green:#1761ae;--paper:#eef3f7;--glow:#fcfeff;--serif:"Segoe UI",Arial,sans-serif}
 [data-time=morning]{--glow:#f4fcff}
 [data-time=sunset]{--glow:#ffdebc;--paper:#fcecdf;--ink:#452415;--green:#97451d}
 [data-time=night]{color-scheme:dark;--glow:#233649;--ink:#edece0;--green:#e4bf86;--paper:#141e2b}
@@ -269,3 +269,14 @@ footer{gap:24px}footer span{margin-right:auto}
  .reading .meta{gap:5px}
  .journal h1{font-size:40px}
 }
+
+[data-theme=geeker][data-time=night]{--green:#86cfff;--glow:#152d4b}
+[data-theme=hacker][data-time=sunset]{--ink:#e1f3ea;--green:#78e2b8;--paper:#131719}
+[data-theme=hacker][data-time=night]{--green:#7beeb0}
+
+[data-choice=spring]{--swatch:#91b65f}
+[data-choice=summer]{--swatch:#267b51}
+[data-choice=autumn]{--swatch:#d27436}
+[data-choice=winter]{--swatch:#abc5da}
+[data-choice=geeker]{--swatch:#3180c3}
+[data-choice=hacker]{--swatch:#16794d}

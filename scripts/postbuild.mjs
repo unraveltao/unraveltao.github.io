@@ -3,8 +3,7 @@
  * 构建后处理：把 React Router 的预渲染产物改成 GitHub Pages 能直接托管的形状。
  *
  * 做四件事：
- *   1. 把外链 CSS 内联进 HTML（沿用 docs/06 §1 的结论：全站 CSS 只有 ~8KB，
- *      内联省掉一次阻塞渲染的请求，Lighthouse 从 92 提到 99）
+ *   1. 内联 CSS 并保留 React Router 水合所依赖的样式表链接
  *   2. 把 404/index.html 复制成根目录 404.html（GitHub Pages 只认这个路径）
  *   3. 生成 rss.xml
  *   4. 生成 sitemap-index.xml / sitemap-0.xml
@@ -66,15 +65,14 @@ async function inlineCss(htmlFiles) {
       const cssPath = join(CLIENT, href.replace(/^\//, ''))
       if (!existsSync(cssPath)) continue
       const css = await read(cssPath)
-      next = next.replace(tag, `<style>${css}</style>`)
+      // Removing the original link causes React to discard the prerendered DOM on hydration.
+      next = next.replace(tag, () => `<style>${css}</style>${tag}`)
       inlined += 1
     }
     await writeFile(file, next)
   }
 
-  // 注意：这里不删除 assets 下的 .css。内联解决的是首屏，但 React Router 的客户端
-  // 导航会按路由 manifest 补 <link rel="stylesheet">，删掉文件就是 404（并且整页掉进
-  // ErrorBoundary）。文件留着，首屏仍然零 CSS 请求。
+  // Keep the CSS assets available for hydration and client navigation.
   return inlined
 }
 
