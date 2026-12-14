@@ -8,9 +8,11 @@
 
 ### 文章
 
-文章归档收录思考、项目记录、技术决策和实践复盘。目前已发布一篇文章：
+[文章归档](https://unraveltao.github.io/posts/)按时间展示公开文章。首页展示最近三篇，完整文章链接可以长期引用。
 
-- [Hello World](https://unraveltao.github.io/posts/hello-world/)：从重新开始编程和写博客谈起，记录 AI 如何改变作者对创造的理解。分类：Thinking（思考）。
+在[数字花园](https://unraveltao.github.io/)切换四季、[Geeker](https://unraveltao.github.io/?theme=geeker&time=day) 或 [Hacker](https://unraveltao.github.io/?theme=hacker&time=night)。点击喇叭开启声音，点击键盘或投影体验动画。阅读设置在详情页的 Aa 面板，联系方式在页脚 Contact。
+
+[Open Memory](https://unraveltao.github.io/#/memory/) 按上海时间显示今天和前九天已公开的日记。更新方式见 [OpenMemory 发布说明](https://github.com/unraveltao/OpenMemory/blob/main/FEED.md)。花园中的 Personal OS 使用日记入口，原有 Log 分类仍在文章归档中保留。
 
 你可以在 [Personal OS](https://unraveltao.github.io/personal-os/) 中按四种已注册分类浏览文章：
 
@@ -38,26 +40,25 @@
 | 内容 | Velite 0.4、Markdown 与兼容旧文章的 MDX |
 | 托管 | GitHub Pages；Vercel 分支预览 |
 
-文章存放在 `content/posts/<slug>/index.md`，使用 YAML Frontmatter；现有 `.mdx` 文章仍然兼容。项目内容使用 `.mdx`。Velite 在构建时校验内容并生成静态页面。
+文章存放在 `content/posts/<slug>/index.md`，使用 YAML Frontmatter；现有 `.mdx` 文章仍然兼容。项目内容使用 `.mdx`。Velite 校验并转换内容，React Router 预渲染独立页面，构建脚本再生成花园首页。
 
 ## 本地运行
 
-环境要求：Node.js 22 和 pnpm 9。
+使用 Node.js 22 和 pnpm 9。在项目根目录执行以下命令，预览与正式站相同的首页。
 
 ```bash
-pnpm install
-pnpm dev
-```
-
-打开 <http://localhost:5173/>。运行生产构建的检查与预览：
-
-```bash
+pnpm install --frozen-lockfile
 pnpm test
 pnpm build
 pnpm preview
 ```
 
+访问 [本地首页](http://localhost:4321/)。修改花园源文件后需要重新构建。只想预览草稿或修改 React 页面时，运行 `pnpm dev`，打开 [开发环境的文章列表](http://localhost:5173/posts/)。开发服务器显示的是构建前的 React 首页。
+
 ## 工程文档
+
+- [日常维护、发布与故障排查](07-Maintenance.md)
+- [测试范围与复测命令](../tests/README.md)
 
 - [项目文档索引](00-Project-Overview.md)
 - [仓库协作规则](../AGENTS.md)

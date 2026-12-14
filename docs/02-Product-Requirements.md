@@ -1,6 +1,6 @@
 # Product Requirements
 
-> Updated on 2026-11-22. `velite.config.ts` is the source of truth for field types and validation; this document describes product intent.
+> Updated on 2026-12-14. `velite.config.ts` is the source of truth for field types and validation; this document describes product intent.
 
 ## 1. Scope
 
@@ -10,7 +10,7 @@ The site is a personal homepage, project portfolio, and selected technical writi
 
 | URL | Purpose |
 |---|---|
-| `/` | Introduction, representative project, selected writing, and GitHub contact link |
+| `/` | Digital Garden, three latest Posts, ordered Projects and footer contacts |
 | `/projects/` | Projects, sorted by `order` and then name |
 | `/projects/:slug/` | Project details |
 | `/posts/` | Published posts in reverse chronological order with category, title, publication date, and summary |
@@ -26,13 +26,17 @@ The build also generates RSS and a sitemap. There is no separate tag index or Ab
 
 ## 3. Navigation
 
-The primary navigation contains Home, Writing, Personal OS, and Projects. Search, appearance controls, and GitHub remain in the utility area. Workshop is not in the primary navigation. The footer links to Contact, GitHub, and RSS.
+On the Garden homepage the brand returns home. The navigation opens Writing, Personal OS, Projects and Open Memory. Search, sound and theme controls sit in the header. The footer offers Contact, GitHub and RSS. Direct React pages retain their own header and settings menu.
 
 ## 4. Page behavior
 
 ### Homepage
 
-Show the personal introduction, the first project by configured order, and manually selected published writing, in that order. Do not add a separate project-featured field. At most one Post may be featured; hide the writing section when none is selected. GitHub is the current contact route. Do not show the example email address. There is no content-count or posting-frequency requirement.
+Show the introduction and interactive scene, then the three newest published Posts and all public Projects in catalog order. The homepage uses English controls and preserves the original language of each entry. The footer Contact dialog shows approved accounts. Never display example contact values.
+
+Garden views use hash links such as `/#/writing/` and `/#/memory/`. Writing supports text, category and year filters. In Garden Personal OS, categories without Posts are hidden and the Log slot opens Open Memory. The direct category URL `/personal-os/log/` continues to list blog Posts. Share the direct article or project URL for a permanent link.
+
+The remaining subsections describe the direct React pages.
 
 ### Projects
 
@@ -44,7 +48,7 @@ Below project details, show published Posts whose `project` matches the project 
 
 ### Writing
 
-Posts may contain methods, technical decisions, and practice-based retrospectives. Preserve existing URLs. A newly published Post does not become a homepage feature automatically. The writing list remains available regardless of homepage selection and orders posts newest first on a vertical timeline. Each row connects its date and a small sequence number to the title, summary, and reading time with a fine left rail and node, and shows its category in the category's seasonal color. Keep a little space between the number and node. Use an underline below article content that is long enough to cover the longest title, while remaining inside the article column. Show at most 20 Posts per page; when there are more results, provide previous/next arrows and a compact current/total page indicator, and number rows 01–20 on each page. Do not add year groups, category filters, or topic-tag chips. Post bodies begin at `h2` and do not skip heading levels. Article pages show Category, Published At, and Summary as labeled properties; do not show publication status. Topic tags remain in frontmatter and can appear as links below the article. Set `updated` only after a substantive revision.
+Posts may contain methods, technical decisions, and practice-based retrospectives. Preserve existing URLs. The writing list remains available regardless of homepage selection and orders posts newest first on a vertical timeline. Each row connects its date and a small sequence number to the title, summary, and reading time with a fine left rail and node, and shows its category in the category's seasonal color. Keep a little space between the number and node. Use an underline below article content that is long enough to cover the longest title, while remaining inside the article column. Show at most 20 Posts per page; when there are more results, provide previous/next arrows and a compact current/total page indicator, and number rows 01–20 on each page. Do not add year groups, category filters, or topic-tag chips. Post bodies begin at `h2` and do not skip heading levels. Article pages show Category, Published At, and Summary as labeled properties; do not show publication status. Topic tags remain in frontmatter and can appear as links below the article. Set `updated` only after a substantive revision.
 
 ### Personal OS
 
@@ -85,14 +89,14 @@ Label code fences with their language. Give images descriptive alt text. Use com
 
 ### 5.5 Validation
 
-Velite schema failures stop the build. Cross-file checks cover duplicate series order, unknown series, more than one published featured Post, and `updated` earlier than `date`; they are maintained in `scripts/lib/content-rules.mjs` with regression tests. The content validator accepts one source file per Post (`index.md` or `index.mdx`) and reports duplicate files. Custom slug collisions, body heading hierarchy, internal-link trailing slashes, and image references are not all checked automatically in the current baseline. Legacy MDX syntax, whether an image matches its alt text, factual accuracy, and typos require human review.
+Review Velite diagnostics even when the process exits successfully. Cross-file checks cover duplicate series order, unknown series, more than one published featured Post, and `updated` earlier than `date`; these rules are maintained in `scripts/lib/content-rules.mjs` with regression tests. The content validator accepts one source file per Post (`index.md` or `index.mdx`) and reports duplicate files. Custom slug collisions, body heading hierarchy, internal-link trailing slashes, and image references are not all checked automatically in the current baseline. Legacy MDX syntax, whether an image matches its alt text, factual accuracy, and typos require human review.
 
 ## 6. Quality criteria
 
 `pnpm test` and `pnpm build` must pass. At 375px, pages must not scroll horizontally; keyboard users must be able to operate navigation and primary interactions. First-screen JavaScript must remain below 130KB gzip; measurement history is in [Technical Architecture](04-Technical-Architecture.md), and Lighthouse scores need a fresh measurement. Verify readable content, correct links and canonicals, RSS exclusion of Projects and unpublished content, a 301 for missing trailing slashes, and a 404 for unknown paths in the static preview.
 
 
-## Digital Garden homepage
+## 7. Garden interaction and accessibility
 
 Digital Garden is the default homepage. The interactive experience does not offer a switch back to a classic homepage. Existing direct article, project, and archive URLs and the publishing workflow remain stable.
 

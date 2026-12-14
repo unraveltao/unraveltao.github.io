@@ -1,11 +1,20 @@
 # Technical Architecture and Maintenance
 
-> Updated on 2026-11-22. Daily commands are in the [README](../README.md); product behavior is in [Product Requirements](02-Product-Requirements.md); historical decisions are indexed in [Decision Log](06-Decision-Log.md).
+> Updated on 2026-12-14. Daily commands are in the [README](../README.md); product behavior is in [Product Requirements](02-Product-Requirements.md); historical decisions are indexed in [Decision Log](06-Decision-Log.md).
 
 ## 1. Architecture map
 
 | Path | Responsibility |
 |---|---|
+| [Garden shell](../garden-experience/index.html) and [styles](../garden-experience/style.css) | Homepage layout, dialogs, theme tokens and responsive controls |
+| [Garden app](../garden-experience/app.js) | Hash views, reading state, search, scene loading and navigation |
+| [Journal client](../garden-experience/journals.js) | Public date window, metadata cache, digest check and limited Markdown |
+| [Garden geometry](../garden-experience/scene/) | WebGL 2 garden, light, motion, picking and camera |
+| [Studio](../garden-experience/studio/) and [controller](../garden-experience/workshop.js) | Workspace models, screen textures, key timeline, renderer, input and lifecycle |
+| [Sound engine](../garden-experience/sound.js) | Optional synthesized ambience, keys and signals |
+| [Garden adapter](../scripts/garden-preview.mjs) | Assemble scenes, select prerendered records and publish the root shell |
+| [Output checks](../scripts/verify-site.mjs) | Verify deployed file layout, canonicals, styles, catalog, sitemap and feed |
+| [Checks](../tests/README.md) | Coverage, commands and manual review |
 | `app/routes.ts` | Explicit route table |
 | `app/routes/` | Route loaders, page rendering, metadata, and page-level interactions |
 | `app/components/` | Shared interface components |
@@ -23,7 +32,7 @@
 | `react-router.config.ts` | Static prerender route list |
 | `vite.config.ts` | Development content rebuilds and path aliases |
 | `scripts/lib/content-rules.mjs` | Pure cross-file validation rules |
-| `scripts/validate-content.mjs` | Content validation CLI, including body checks |
+| `scripts/validate-content.mjs` | Post source files and cross-file frontmatter checks |
 | `scripts/postbuild.mjs` | CSS inlining, 404 output, RSS, and sitemap generation |
 | `scripts/serve.mjs` | Local preview with GitHub Pages-style redirects and 404 handling |
 
@@ -33,7 +42,7 @@ Keep the directory structure shallow. Keep page-private logic with its page unti
 
 The content model has two entities: Post and Project. Posts are stored as `content/posts/<slug>/index.md`; the loader also accepts legacy `index.mdx` Posts, but a directory must not contain both. Projects remain at `content/projects/<slug>/index.mdx`. A Post's required category is registered in `content/post-categories.json`; Personal OS category pages use it to group writing. Series are derived from separate Post metadata. Velite validates frontmatter and emits build-time JSON and rendered HTML. Pages read content only through `app/lib/content.ts`; do not duplicate publication filtering in routes or components.
 
-`pnpm build` runs Velite, cross-file validation, React Router type generation, TypeScript, prerendering, and postbuild processing. Any failure stops the build. `pnpm test` runs the Node built-in test suite for pure validation rules. The deployment workflow runs on pushes to `main` and can also be triggered manually.
+`pnpm build` runs Velite, cross-file validation, React Router type generation, TypeScript, prerendering, postbuild processing and output verification. Any failure stops the build. `pnpm test` runs the Node built-in test suite for content rules, documentation links, Garden integration and key sequences. The deployment workflow runs on pushes to `main` and can also be triggered manually.
 
 Published Posts are selected by `app/lib/publish.ts`: not drafts, with a date no later than the current date in Asia/Shanghai. Development mode may show drafts and future-dated Posts. Production builds exclude draft Projects. The Post, Project, and Series detail routes are derived from published content; static routes are listed in `react-router.config.ts`.
 
@@ -58,11 +67,11 @@ The local preview command is `pnpm preview`, backed by `scripts/serve.mjs`. It m
 
 Posts and Projects are authored in the repository. `velite.config.ts` owns their schema. Write new Posts in plain Markdown with YAML frontmatter; `.mdx` is a compatibility path for existing Posts. The content validator rejects having both `index.md` and `index.mdx` in one Post directory. Projects currently use `index.mdx`. Post images normally live beside their post and require alt text. Do not change a published Post's slug or date. Set `updated` only for substantive revisions. Projects have no date and do not appear in RSS. RSS contains the full text of up to 20 published Posts.
 
-The homepage uses Project ordering and the `featured` Post flag rather than maintaining a second curation list. Ordinary Posts do not need to be featured. Project details associate writing through `Post.project`; repository, documentation, and demo links render independently when present.
+The published Garden shows the three newest Posts and ordered Projects. The underlying React home uses the `featured` flag. Project details associate writing through `Post.project`; repository, documentation, and demo links render independently when present.
 
 ## 6. Visual themes and performance
 
-The implemented theme list is defined in `app/lib/theme.ts`: `spring`, `summer`, `autumn`, `winter`, `geeker`, and `hacker`. Theme styles are currently spread across `app/styles/garden.css`, `app/styles/garden-themes.css`, and `app/styles/global.css`. Some design-document sections are historical or aspirational; treat them as guidance, not proof of current styling. Use the implementation and reviewed preview as the source of truth for behavior.
+The implemented theme list is defined in `app/lib/theme.ts`: `spring`, `summer`, `autumn`, `winter`, `geeker`, and `hacker`. The Garden owns its own theme styles in `garden-experience/style.css`. Direct React pages use `app/styles/garden.css`, `app/styles/garden-themes.css`, and `app/styles/global.css`. Some design-document sections are historical or aspirational; treat them as guidance, not proof of current styling. Use the implementation and reviewed preview as the source of truth for behavior.
 
 Reading typography remains separate from the six color themes. `app/lib/reading-preferences.ts` validates the local-storage value and supplies defaults to the synchronous head initializer and React provider; the provider restores the HTML data attributes after hydration and applies user changes immediately. CSS scopes these attributes to long-form `.article-body` content. Keep the existing synchronous theme initialization and hydration-time restoration intact.
 
@@ -95,9 +104,9 @@ The figures below describe specific past revisions. They are retained as history
 - **2026-11-22 — Markdown-first Posts:** Migrated the published Hello World Post to `index.md`, kept `.mdx` as a compatibility extension, and made the schema and validator accept exactly one of the two formats.
 
 
-## Digital Garden homepage
+## 10. Digital Garden homepage
 
-The Digital Garden V4.0 experience is the default built homepage. The postbuild step replaces only the homepage shell, retains public description/social metadata and the canonical home URL, and provides no-script links to the existing Writing, Projects and Personal OS routes. The original canonical article, project and archive URLs, RSS and sitemap remain available; articles opened inside the Garden use its reading UI. The earlier `/garden/` preview URL remains a noindex compatibility entry, not a second indexed homepage.
+The Digital Garden V4.0 experience is the default built homepage. See [ADR-0015](adr/0015-digital-garden-homepage.md) and the [maintenance guide](07-Maintenance.md). The postbuild step replaces only the homepage shell, retains public description/social metadata and the canonical home URL, and provides no-script links to the existing Writing, Projects and Personal OS routes. The original canonical article, project and archive URLs, RSS and sitemap remain available; articles opened inside the Garden use its reading UI. The earlier `/garden/` preview URL remains a noindex compatibility entry, not a second indexed homepage.
 
 The adapter in `scripts/garden-preview.mjs` takes only records whose canonical HTML was actually prerendered, so it follows the existing publication rule and ships no draft or future article bodies in the Garden catalog. The catalog and scene bundle are generated in the existing build; never commit a content snapshot or a local archive. The timeline reads the separately published OpenMemory index and body on demand. No publisher files or private journals belong in this project.
 

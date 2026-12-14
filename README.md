@@ -18,6 +18,8 @@
 
 <h2 align="center">🧭 Explore</h2>
 
+The [Digital Garden](https://unraveltao.github.io/) opens with a seasonal scene or a 3D workspace. Try [Geeker](https://unraveltao.github.io/?theme=geeker&time=day) or [Hacker](https://unraveltao.github.io/?theme=hacker&time=night). Turn on sound to hear the keys. [Open Memory](https://unraveltao.github.io/#/memory/) shows the last ten calendar days of public journal entries from a separate repository.
+
 <h3 align="center">✍️ Writing</h3>
 
 Start with **[Hello World](https://unraveltao.github.io/posts/hello-world/)** — a return to programming and blogging, and a reflection on how AI changed the author's approach to making things.
@@ -43,38 +45,30 @@ Browse the four writing paths in [Personal OS](https://unraveltao.github.io/pers
 
 <h2 align="center">🚀 Run locally</h2>
 
-Requirements: **Node.js 22** and **pnpm 9**.
+Use **Node.js 22** and **pnpm 9**. From the repository root, run the following to see the deployed homepage locally.
 
 ```bash
-pnpm install
-pnpm dev
-```
-
-Open <http://localhost:5173/>. To run the checks and preview a production build:
-
-```bash
+pnpm install --frozen-lockfile
 pnpm test
 pnpm build
 pnpm preview
 ```
 
+Open [localhost:4321](http://localhost:4321/). Rebuild after editing Garden files. For fast feedback on React pages or draft posts, run `pnpm dev` and visit [localhost:5173/posts/](http://localhost:5173/posts/). The development server shows the React homepage before the build replaces it with Digital Garden.
+
 <details>
 <summary>📦 Technology and content format</summary>
 
-| Area | Technology |
-|---|---|
-| UI | React 19, React Router 7 |
-| Build | Vite 8, TypeScript 6 |
-| Content | Velite 0.4, Markdown and legacy MDX |
-| Hosting | GitHub Pages, with Vercel branch previews |
+Velite processes Markdown Posts and MDX Projects. React Router 7 prerenders the direct URLs with React 19 and Vite 8. The final build creates the interactive homepage from the published catalog, then checks the output. Run `pnpm verify:site` to repeat those checks without rebuilding.
 
-Posts use YAML frontmatter and live in `content/posts/<slug>/index.md`. Existing Post `.mdx` files remain supported. Project pages are authored in `.mdx`. Velite validates content and generates the static pages.
+New Posts go in `content/posts/<slug>/index.md`. Existing MDX Posts still work. Projects use `content/projects/<slug>/index.mdx`. See the [maintenance guide](docs/07-Maintenance.md) for file ownership, publication and troubleshooting.
 
 </details>
 
 <details>
 <summary>📚 Project documentation</summary>
 
+- [Maintenance guide](docs/07-Maintenance.md)
 - [Project overview](docs/00-Project-Overview.md)
 - [Repository instructions](AGENTS.md)
 - [Product requirements](docs/02-Product-Requirements.md)

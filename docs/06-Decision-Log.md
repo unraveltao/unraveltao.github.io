@@ -2,7 +2,7 @@
 
 > Append new decisions; do not rewrite their rationale after the fact. If a decision changes, add a new ADR that supersedes the old one. Full records live in [`adr/`](./adr/); this file is the index and a concise summary.
 >
-> Last updated: 2026-11-22.
+> Last updated: 2026-12-14.
 
 ## 1. Why keep a decision log
 
@@ -23,9 +23,10 @@ Many implementation choices look interchangeable when viewed without their origi
 | [0009](./adr/0009-drop-unused-metadata-fields.md) | Remove unused English metadata and cover fields | Active |
 | [0010](./adr/0010-series-nav-as-left-rail.md) | Place series navigation in the left rail on wide screens | Active; verify during UI review |
 | [0011](./adr/0011-vite-react-router.md) | Use Vite, React Router 7, and Velite | Active |
-| [0012](./adr/0012-portfolio-and-selected-writing.md) | Focus the site on the portfolio and selected writing | Active |
+| [0012](./adr/0012-portfolio-and-selected-writing.md) | Focus the site on the portfolio and selected writing | Active, home selection updated by 0015 |
 | [0013](./adr/0013-post-types-and-writing-index.md) | Use four explicit Post categories separate from topic tags | Active |
 | [0014](./adr/0014-markdown-posts.md) | Prefer plain Markdown for Post authoring | Active |
+| [0015](./adr/0015-digital-garden-homepage.md) | Publish Digital Garden alongside direct React routes | Active, updates the home selection in 0012 |
 
 ## 3. Core trade-offs
 
@@ -45,6 +46,7 @@ Many implementation choices look interchangeable when viewed without their origi
 | 0012 | Present credible projects and selected judgment | Homepage curation is manual; less prominent tools are harder to discover |
 | 0013 | Make editorial form explicit and separate from topic tags | Authors choose from a small, fixed category taxonomy |
 | 0014 | Use standard Markdown for ordinary Posts | Interactive MDX components are unavailable; `.mdx` remains supported for compatibility |
+| 0015 | Keep permanent links and build the interactive Garden from public output | Two navigation surfaces and a separate external journal require integration checks |
 
 ## 4. Rejected or deferred proposals
 
@@ -84,4 +86,3 @@ Explain the decision and why it fits the constraints.
 ```
 
 If the consequences cannot be stated, the decision may not be ready to record.
-
