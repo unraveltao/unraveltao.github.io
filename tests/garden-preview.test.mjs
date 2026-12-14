@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { gardenCatalog } from '../scripts/garden-preview.mjs'
+import { gardenCatalog, gardenHome } from '../scripts/garden-preview.mjs'
 
 test('Garden includes only prerendered public content and keeps canonical URLs', () => {
   const base = { title: 'Writing', summary: 'A public summary', category: 'thinking', tags: [], html: '<p>Public</p>' }
@@ -25,4 +25,16 @@ test('Garden includes only prerendered public content and keeps canonical URLs',
   assert.deepEqual(catalog.projects.map(p => p.url), ['/projects/first-project/', '/projects/last-project/'])
   assert.deepEqual(catalog.projects[0].stack, [])
   assert.doesNotMatch(JSON.stringify(catalog), /SENTINEL|not for this index/)
+})
+
+test('the default home keeps public metadata and uses Garden assets without redirecting', () => {
+  const template = '<html><head><meta name="robots" content="noindex,nofollow"><script src="./app.js"></script></head><body><a href="#/writing/">Writing</a></body></html>'
+  const prerender = '<html><head><meta name="description" content="Public blog"><meta property="og:title" content="Blog"><script src="/assets/old.js"></script></head><body>OLD</body></html>'
+  const html = gardenHome(template, prerender)
+  assert.match(html, /name="description" content="Public blog"/)
+  assert.match(html, /property="og:title"/)
+  assert.match(html, /src="\/garden\/app.js"/)
+  assert.match(html, /href="#\/writing\/"/)
+  assert.match(html, /<noscript>/)
+  assert.doesNotMatch(html, /noindex|old.js|>OLD</)
 })

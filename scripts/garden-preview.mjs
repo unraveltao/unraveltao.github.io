@@ -27,6 +27,21 @@ export function gardenCatalog({ posts, projects, categories, isPrerendered }) {
   }
 }
 
+// Retain normal prerendered metadata, without loading the old application's
+// CSS or JavaScript. Keep a minimal no-script navigation fallback.
+export function gardenHome(template, prerendered) {
+  const head = prerendered.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? ''
+  const kept = [...head.matchAll(/<meta\s+[^>]+>/gi)]
+    .map(([tag]) => tag)
+    .filter(tag => /(?:name="(?:description|twitter:[^"]+)"|property="og:[^"]+")/i.test(tag))
+    .join('')
+  const fallback = '<noscript><p>JavaScript is needed for the interactive garden.</p><p><a href="/posts/">Writing</a> · <a href="/projects/">Projects</a> · <a href="/personal-os/">Personal OS</a></p></noscript>'
+  return template
+    .replace('<meta name="robots" content="noindex,nofollow">', kept)
+    .replace(/(href|src)="\.\//g, '$1="/garden/')
+    .replace('</body>', fallback + '</body>')
+}
+
 export async function writeGardenPreview(root, client, existingHtmlFiles) {
   const source = join(root, 'garden-experience')
   const target = join(client, 'garden')
@@ -56,5 +71,10 @@ export async function writeGardenPreview(root, client, existingHtmlFiles) {
     writeFile(join(target, 'garden.js'), runtime),
     writeFile(join(target, 'content.json'), JSON.stringify(catalog)),
   ])
+  const home = join(client, 'index.html')
+  const [template, prerendered] = await Promise.all([
+    readFile(join(source, 'index.html'), 'utf8'), readFile(home, 'utf8'),
+  ])
+  await writeFile(home, gardenHome(template, prerendered))
   return catalog
 }

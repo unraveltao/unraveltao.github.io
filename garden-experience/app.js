@@ -1,4 +1,6 @@
 'use strict';
+const assetBase=new URL('./',document.currentScript.src);
+const asset=name=>new URL(name,assetBase).href;
 const $=id=>document.getElementById(id),one=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=k=>{try{return localStorage.getItem('lab.'+k)}catch{}},write=(k,v)=>{try{localStorage.setItem('lab.'+k,v)}catch{}};
@@ -19,7 +21,7 @@ function light(){
 const loaded={};
 function script(name){
  if(!loaded[name])loaded[name]=new Promise((resolve,reject)=>{
-   const s=document.createElement('script');s.src='./'+name+'.js';s.onload=resolve;s.onerror=reject;document.head.append(s)
+   const s=document.createElement('script');s.src=asset(name+'.js');s.onload=resolve;s.onerror=reject;document.head.append(s)
  });return loaded[name]
 }
 const get=async path=>{const res=await fetch(path);if(!res.ok)throw Error('Unavailable '+path);return res};
@@ -49,7 +51,7 @@ async function showScene(){
  $('view').replaceWith(canvas);one('.tools').hidden=false;
  try{
   if(next==='garden'){
-   sky??=get('./sky.bin').then(r=>r.arrayBuffer()).then(b=>new Uint8Array(b));
+   sky??=get(asset('sky.bin')).then(r=>r.arrayBuffer()).then(b=>new Uint8Array(b));
    await Promise.all([script('garden'),sky]);if(seq!==revision)return;
    scene=window.makeGarden(canvas,options(),await sky);
    canvas.addEventListener('webglcontextlost',e=>{if(canvas.isConnected&&kind==='garden'){e.preventDefault();fallback()}});
@@ -61,7 +63,7 @@ async function showScene(){
  function fallback(){
    if(stage.classList.contains('focus'))expand(false);
    const img=document.createElement('img');img.className='fallback';img.id='view';
-   img.alt=theme+' still · 3D unavailable';img.src='./'+theme+'.webp';
+   img.alt=theme+' still · 3D unavailable';img.src=asset(theme+'.webp');
    canvas.replaceWith(img);one('.tools').hidden=true;scene?.destroy();scene=undefined;kind='';
  }
 }
@@ -238,7 +240,7 @@ setInterval(refreshDay,15*60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDay()});
 function shot(p){
  const img={lattice:'lattice','computer-science-atlas':'atlas',skills:'skills'}[p.slug];
- return img?'<img class="screen" src="./'+img+'.jpg" width="1280" height="800" alt="'+esc(p.title)+' interface">':''
+ return img?'<img class="screen" src="'+esc(asset(img+'.jpg'))+'" width="1280" height="800" alt="'+esc(p.title)+' interface">':''
 }
 function projects(){
  area.innerHTML='<section class="inner">'+title('IN THE WORKSHOP','Projects','Tools and open projects I’m building.')+'<div class="folio">'+archive.projects.map((p,i)=>'<a href="'+linkTo(p)+'"><small>0'+(i+1)+' / '+(p.status==='active'?'IN DEVELOPMENT':esc(p.status))+'<span>↗</span></small><figure>'+shot(p)+'</figure><h3>'+esc(p.title)+'</h3><p>'+projectDescription(p)+'</p><div class="meta">'+p.stack.map(esc).join(' · ')+'</div></a>').join('')+'</div></section>'
@@ -277,9 +279,13 @@ all('[data-copy]').forEach(btn=>btn.onclick=async()=>{
 function detail(p){
  const type=p.kind,project=type==='projects',posts=archive[type],idx=posts.findIndex(x=>x.slug===p.slug),next=posts[(idx+1)%posts.length];
  const meta=project?p.stack.map(esc).join(' · '):when(p,true)+' &nbsp; / &nbsp; '+Math.max(1,Math.round(p.plain.length/400))+' min read';
- let source=project?[['Classic page',p.url],['GitHub',p.repo],['Docs',p.docs],['Visit site',p.demo]]:[[(type==='memory'?'Source':'Canonical article'),p.url]];
+ const source=project?[['GitHub',p.repo],['Docs',p.docs],['Visit site',p.demo]]:type==='memory'?[['Source',p.url]]:[];
  area.innerHTML='<section class="inner reading"><div id="progress"></div><aside><a href="#/'+paths[type]+'/">← '+labelsFor[type]+'</a><details class="toc"><summary>Contents</summary><div id="toc"></div></details></aside><article class="article"><div class="meta">'+meta+'<div class="readtools"><button id="aa" aria-label="Reading preferences" title="Reading preferences" aria-haspopup="dialog">Aa</button><button id="less" aria-label="Decrease font size">A−</button><button id="more" aria-label="Increase font size">A+</button></div></div><h1>'+esc(p.title)+'</h1><p class="summary">'+esc(p.summary)+'</p><div class="trail">'+source.filter(pair=>pair[1]).map(([label,url])=>'<a href="'+esc(url)+'">'+label+' ↗</a>').join('')+'</div>'+(project?shot(p):'')+'<div class="prose" lang="zh-CN">'+p.html+'</div><div class="next"><span class="eyebrow">READ NEXT</span><h3><a href="'+linkTo(next)+'">'+esc(next.title)+' →</a></h3></div></article></section>';
  all('.prose img').forEach(img=>img.loading='eager');
+ all('.prose a[href^="/posts/"], .prose a[href^="/projects/"]').forEach(a=>{
+  const match=/^\/(posts|projects)\/([a-z0-9-]+)\/$/.exec(a.pathname);
+  if(match&&!a.hash&&archive[match[1]].some(item=>item.slug===match[2]))a.setAttribute('href','#/'+match[1]+'/'+match[2]+'/');
+ });
   const canonical=one('link[rel="canonical"]');
   if(type!=='memory')canonical.href=new URL(p.url,'https://unraveltao.github.io').href;
  if(posts.length===1)one('.next').hidden=true;
@@ -346,7 +352,7 @@ document.addEventListener('keydown',e=>{
 });
 addEventListener('hashchange',route);
 history.scrollRestoration='manual';
-get('./content.json').then(r=>r.json()).then(data=>{
+get(asset('content.json')).then(r=>r.json()).then(data=>{
  archive=data;archive.memory=[];
  for(const kind of ['posts','projects'])for(const p of data[kind]){
    p.kind=kind;p.plain=p.html.replace(/<[^>]+>/g,' ');items.push(p)

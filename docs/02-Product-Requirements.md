@@ -94,4 +94,4 @@ Velite schema failures stop the build. Cross-file checks cover duplicate series 
 
 ## Digital Garden review
 
-The existing home page offers an opt-in Digital Garden experience. Its complete visual and reading flow is available for review without redirecting readers or changing the current URL or publishing workflow.
+Digital Garden is the default homepage. The interactive experience does not offer a switch back to a classic homepage. Existing direct article, project, and archive URLs and the publishing workflow remain stable.
