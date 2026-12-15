@@ -12,8 +12,8 @@ export const CONTACT_METHODS: readonly ContactLink[] = [
   {
     id: 'qq',
     label: 'QQ',
-    href: 'https://wpa.qq.com/msgrd?v=3&uin=1664266873&site=qq&menu=yes',
-    handle: '1664266873',
+    href: 'https://wpa.qq.com/msgrd?v=3&uin=1664236873&site=qq&menu=yes',
+    handle: '1664236873',
     note: 'Start a QQ conversation',
   },
   {
