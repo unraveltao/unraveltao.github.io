@@ -1063,8 +1063,8 @@ main {
 
 .contact-page {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   max-width: 920px;
   padding-top: 8px;
   border-top: 1px solid var(--border);
@@ -1122,9 +1122,44 @@ main {
   list-style: none;
 }
 
+.contact-page .contact-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(10px, 3vw, 18px);
+  max-width: 490px;
+}
+
+.contact-page .contact-copy-entry,
+.contact-page .contact-social-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 64px;
+  height: auto;
+  padding: 8px 3px;
+  font-size: 13px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.contact-page .contact-copy-entry {
+  position: relative;
+}
+
+.contact-page .contact-copy-entry > .icon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 12px;
+  height: 12px;
+}
+
 .contact-links li {
-  padding: 12px 0;
-  border-top: 1px solid var(--border);
+  padding: 0;
 }
 
 .contact-link-row {
@@ -1240,9 +1275,28 @@ main {
   outline-offset: 2px;
 }
 
-.contact-social-link .icon {
-  width: 21px;
-  height: 21px;
+.contact-brand {
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+
+.contact-copy-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 12px;
+  width: auto;
+  min-height: 40px;
+  height: auto;
+  color: var(--text);
+  text-decoration: none;
+}
+.contact-copy-entry + .contact-copy-status:not(:empty) {
+  display: block;
+}
+.contact-copy-entry + .contact-copy-status:empty {
+  display: none;
 }
 
 .contact-file-note {

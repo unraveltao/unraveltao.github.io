@@ -199,7 +199,7 @@ footer{gap:24px}footer span{margin-right:auto}
 
 /* Date rail and reading column */
 .journal{width:min(88%,1050px)}
-.journal-head,.journal-range,.entry,.contact-row,.elsewhere{display:flex;align-items:center;justify-content:space-between}
+.journal-head,.journal-range,.entry{display:flex;align-items:center;justify-content:space-between}
 .journal-head{align-items:end;gap:22px;padding-bottom:42px}
 .journal-head .lead{margin:0}
 .journal-range{flex-direction:column;align-items:end;gap:13px}
@@ -216,11 +216,13 @@ footer{gap:24px}footer span{margin-right:auto}
 .journal-bottom{text-align:center;padding-top:42px}.notice{padding:14px;background:var(--wash)}
 #contact-panel,#reader{width:min(92%,424px);max-height:91dvh;overflow:auto;padding:25px 28px}
 #contact-panel .eyebrow{margin:26px 0 14px}
-.contact-row{border-block-start:1px solid var(--line);padding:16px 0}
-.contact-row code{font:16px var(--mono);color:var(--green);display:block;margin-top:6px;user-select:all}
-.contact-row button,#aa{color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:7px 17px}
-.contact-row button:hover,#aa:hover{background:var(--wash)}
-.elsewhere{border-top:1px solid var(--line);padding:18px 0 10px}
+.contact-copy-list,.elsewhere{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,16px);border-top:1px solid var(--line);padding:16px 0}
+.contact-copy-entry,#aa{color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:7px 17px}
+.contact-copy-entry:hover,#aa:hover{background:var(--wash)}
+
+.contact-copy-entry,.elsewhere a{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:62px;min-width:0;padding:8px 2px;font-size:13px;text-decoration:none;text-align:center}
+.contact-copy-entry:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.contact-brand{flex:none}
 #copy-status{display:block;color:var(--green);min-height:20px}
 #back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);font-size:17px}
 #reader .jump{margin-top:20px}
@@ -254,7 +256,6 @@ footer{gap:24px}footer span{margin-right:auto}
 .article .readtools{align-items:baseline}
 .article .readtools #aa{letter-spacing:-.045em}
 .reading .toc summary{cursor:pointer}
-.contact-row code{font-variant-numeric:tabular-nums}
 #contact-panel::backdrop,#reader::backdrop{backdrop-filter:blur(3px)}
 @media(max-width:950px){
  .reading aside{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:8px}
