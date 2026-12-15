@@ -199,7 +199,7 @@ footer{gap:24px}footer span{margin-right:auto}
 
 /* Date rail and reading column */
 .journal{width:min(88%,1050px)}
-.journal-head,.journal-range,.entry,.elsewhere{display:flex;align-items:center;justify-content:space-between}
+.journal-head,.journal-range,.entry{display:flex;align-items:center;justify-content:space-between}
 .journal-head{align-items:end;gap:22px;padding-bottom:42px}
 .journal-head .lead{margin:0}
 .journal-range{flex-direction:column;align-items:end;gap:13px}
@@ -216,12 +216,11 @@ footer{gap:24px}footer span{margin-right:auto}
 .journal-bottom{text-align:center;padding-top:42px}.notice{padding:14px;background:var(--wash)}
 #contact-panel,#reader{width:min(92%,424px);max-height:91dvh;overflow:auto;padding:25px 28px}
 #contact-panel .eyebrow{margin:26px 0 14px}
-.contact-copy-list{display:flex;flex-wrap:wrap;gap:10px;border-block-start:1px solid var(--line);padding:16px 0}
+.contact-copy-list,.elsewhere{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,16px);border-top:1px solid var(--line);padding:16px 0}
 .contact-copy-entry,#aa{color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:7px 17px}
 .contact-copy-entry:hover,#aa:hover{background:var(--wash)}
-.elsewhere{border-top:1px solid var(--line);padding:18px 0 10px;flex-wrap:wrap;gap:10px 14px}
-.contact-copy-entry,.elsewhere a{display:inline-flex;align-items:center;gap:7px}
-.contact-copy-entry{min-height:40px;text-decoration:none}
+
+.contact-copy-entry,.elsewhere a{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:62px;min-width:0;padding:8px 2px;font-size:13px;text-decoration:none;text-align:center}
 .contact-copy-entry:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .contact-brand{flex:none}
 #copy-status{display:block;color:var(--green);min-height:20px}

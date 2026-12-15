@@ -39,6 +39,7 @@ function ContactEntry({ link }: { link: ContactLink }) {
       <li className="contact-social-item">
         <a className="contact-social-link" href={link.href} target="_blank" rel="me noopener noreferrer" aria-label={`Visit ${link.label}`} title={link.label}>
           {link.brand && <BrandMark brand={link.brand} />}
+          <span>{link.label}</span>
         </a>
       </li>
     )

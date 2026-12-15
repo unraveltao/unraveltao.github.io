@@ -1123,10 +1123,39 @@ main {
 }
 
 .contact-page .contact-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(10px, 3vw, 18px);
+  max-width: 490px;
+}
+
+.contact-page .contact-copy-entry,
+.contact-page .contact-social-link {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 10px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 64px;
+  height: auto;
+  padding: 8px 3px;
+  font-size: 13px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.contact-page .contact-copy-entry {
+  position: relative;
+}
+
+.contact-page .contact-copy-entry > .icon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 12px;
+  height: 12px;
 }
 
 .contact-links li {
