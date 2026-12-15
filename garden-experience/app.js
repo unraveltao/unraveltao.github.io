@@ -270,7 +270,7 @@ $('contact').onclick=()=>{$('copy-status').textContent='';$('contact-panel').sho
 all('[data-copy]').forEach(btn=>btn.onclick=async()=>{
  try{
    await navigator.clipboard.writeText(btn.dataset.copy);
-   $('copy-status').textContent=btn.parentElement.querySelector('div').firstChild.textContent.trim().replace(' ↗','')+' copied.'
+   $('copy-status').textContent=(btn.parentElement.querySelector('.contact-brand-label')?.textContent.trim() || btn.parentElement.querySelector('div').firstChild.textContent.trim())+' copied.'
  }catch{
    const visibleId=btn.parentElement.querySelector('code');
    if(!visibleId){$('copy-status').textContent='Could not copy. Check your browser clipboard permissions and try again.';return}
