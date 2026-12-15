@@ -36,7 +36,9 @@ function ContactEntry({ link }: { link: ContactLink }) {
     <li>
       <div className="contact-link-row">
         <div className="contact-link-label">
-          <span className="contact-address"><span>{link.label}:</span> <span className="contact-handle">{link.handle}</span></span>
+          <span className="contact-address">
+            {link.copyOnly ? link.label : <><span>{link.label}:</span> <span className="contact-handle">{link.handle}</span></>}
+          </span>
           {link.note && (link.href ? (
             <a className="contact-link-note contact-action-link" href={link.href} target="_blank" rel="noopener noreferrer">{link.note}</a>
           ) : (
@@ -47,8 +49,8 @@ function ContactEntry({ link }: { link: ContactLink }) {
           <button
             type="button"
             className="contact-copy"
-            aria-label={copyStatus === 'copied' ? `${link.label} copied` : `Copy ${link.label} handle`}
-            title={copyStatus === 'copied' ? 'Copied' : 'Copy handle'}
+            aria-label={copyStatus === 'copied' ? `${link.label} copied` : `Copy ${link.label} ${link.copyOnly ? 'number' : 'handle'}`}
+            title={copyStatus === 'copied' ? 'Copied' : `Copy ${link.label} ${link.copyOnly ? 'number' : 'handle'}`}
             onClick={copyHandle}
           >
             <Icon name={copyStatus === 'copied' ? 'check' : 'copy'} />
@@ -56,7 +58,7 @@ function ContactEntry({ link }: { link: ContactLink }) {
         )}
       </div>
       {copyStatus === 'copied' && <span className="contact-copy-status" role="status">Copied</span>}
-      {copyStatus === 'manual' && <p className="contact-copy-status" role="status">Could not copy. Please select and copy the handle manually.</p>}
+      {copyStatus === 'manual' && <p className="contact-copy-status" role="status">{link.copyOnly ? 'Could not copy. Please check your browser’s clipboard permissions and try again.' : 'Could not copy. Please select and copy the handle manually.'}</p>}
     </li>
   )
 }

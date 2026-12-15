@@ -272,7 +272,9 @@ all('[data-copy]').forEach(btn=>btn.onclick=async()=>{
    await navigator.clipboard.writeText(btn.dataset.copy);
    $('copy-status').textContent=btn.parentElement.querySelector('div').firstChild.textContent.trim().replace(' ↗','')+' copied.'
  }catch{
-   const r=document.createRange();r.selectNodeContents(btn.parentElement.querySelector('code'));
+   const visibleId=btn.parentElement.querySelector('code');
+   if(!visibleId){$('copy-status').textContent='Could not copy. Check your browser clipboard permissions and try again.';return}
+   const r=document.createRange();r.selectNodeContents(visibleId);
    const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy-status').textContent='ID selected. Use Copy on your device.'
  }
 });
