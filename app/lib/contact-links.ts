@@ -5,8 +5,6 @@ export type ContactLink = {
   label: string
   href?: string
   handle?: string
-  copyOnly?: boolean
-  note?: string
   brand?: ContactBrand
 }
 
@@ -17,14 +15,12 @@ export const CONTACT_METHODS: readonly ContactLink[] = [
     label: 'QQ',
     brand: 'qq',
     handle: '1664236873',
-    copyOnly: true,
   },
   {
     id: 'wechat',
     label: 'WeChat',
     brand: 'wechat',
     handle: 'unravel_tom',
-    note: 'Copy the WeChat ID and search for it in WeChat to add me.',
   },
 ]
 

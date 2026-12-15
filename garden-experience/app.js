@@ -270,12 +270,9 @@ $('contact').onclick=()=>{$('copy-status').textContent='';$('contact-panel').sho
 all('[data-copy]').forEach(btn=>btn.onclick=async()=>{
  try{
    await navigator.clipboard.writeText(btn.dataset.copy);
-   $('copy-status').textContent=(btn.parentElement.querySelector('.contact-brand-label')?.textContent.trim() || btn.parentElement.querySelector('div').firstChild.textContent.trim())+' copied.'
+   $('copy-status').textContent=btn.textContent.trim()+' copied.';
  }catch{
-   const visibleId=btn.parentElement.querySelector('code');
-   if(!visibleId){$('copy-status').textContent='Could not copy. Check your browser clipboard permissions and try again.';return}
-   const r=document.createRange();r.selectNodeContents(visibleId);
-   const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy-status').textContent='ID selected. Use Copy on your device.'
+   $('copy-status').textContent='Could not copy. Check your browser clipboard permissions and try again.';
  }
 });
 function detail(p){

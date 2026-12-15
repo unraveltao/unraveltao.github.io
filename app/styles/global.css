@@ -1246,8 +1246,21 @@ main {
   vertical-align: middle;
 }
 
-.contact-address .contact-brand {
-  margin-inline-end: 0.5em;
+.contact-copy-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 12px;
+  width: auto;
+  min-height: 40px;
+  height: auto;
+  color: var(--text);
+}
+.contact-copy-entry + .contact-copy-status:not(:empty) {
+  display: block;
+}
+.contact-copy-entry + .contact-copy-status:empty {
+  display: none;
 }
 
 .contact-file-note {
