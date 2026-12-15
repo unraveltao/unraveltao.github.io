@@ -220,7 +220,9 @@ footer{gap:24px}footer span{margin-right:auto}
 .contact-row code{font:16px var(--mono);color:var(--green);display:block;margin-top:6px;user-select:all}
 .contact-row button,#aa{color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:7px 17px}
 .contact-row button:hover,#aa:hover{background:var(--wash)}
-.elsewhere{border-top:1px solid var(--line);padding:18px 0 10px}
+.elsewhere{border-top:1px solid var(--line);padding:18px 0 10px;flex-wrap:wrap;gap:10px 14px}
+.contact-brand-label,.elsewhere a{display:inline-flex;align-items:center;gap:7px}
+.contact-brand{flex:none}
 #copy-status{display:block;color:var(--green);min-height:20px}
 #back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);font-size:17px}
 #reader .jump{margin-top:20px}

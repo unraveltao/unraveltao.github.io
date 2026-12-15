@@ -1,6 +1,14 @@
 import { useState } from 'react'
 import { Icon } from '~/components/Icon'
-import { CONTENT_ACCOUNTS, CONTACT_METHODS, type ContactLink } from '~/lib/contact-links'
+import { CONTENT_ACCOUNTS, CONTACT_METHODS, type ContactBrand, type ContactLink } from '~/lib/contact-links'
+
+function BrandMark({ brand }: { brand: ContactBrand }) {
+  return (
+    <svg className="contact-brand" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <use href={`/assets/contact-brands.svg#${brand}`} />
+    </svg>
+  )
+}
 
 function ContactEntry({ link }: { link: ContactLink }) {
   const [copyStatus, setCopyStatus] = useState<'copied' | 'manual' | null>(null)
@@ -15,7 +23,7 @@ function ContactEntry({ link }: { link: ContactLink }) {
     }
   }
 
-  if (link.icon && link.href) {
+  if (!link.handle && link.brand && link.href) {
     return (
       <li className="contact-social-item">
         <a
@@ -26,7 +34,7 @@ function ContactEntry({ link }: { link: ContactLink }) {
           aria-label={`Visit ${link.label}`}
           title={link.label}
         >
-          <Icon name={link.icon} />
+          <BrandMark brand={link.brand} />
         </a>
       </li>
     )
@@ -37,6 +45,7 @@ function ContactEntry({ link }: { link: ContactLink }) {
       <div className="contact-link-row">
         <div className="contact-link-label">
           <span className="contact-address">
+            {link.brand && <BrandMark brand={link.brand} />}
             {link.copyOnly ? link.label : <><span>{link.label}:</span> <span className="contact-handle">{link.handle}</span></>}
           </span>
           {link.note && (link.href ? (
@@ -77,7 +86,7 @@ function ContactGroup({
   headingLevel: 2 | 3
 }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
-  const isSocialGroup = links.some((link) => link.icon)
+  const isSocialGroup = links.some((link) => !link.handle && link.brand && link.href)
   return (
     <section className={`contact-group${isSocialGroup ? ' contact-social-group' : ''}`}>
       <div className="contact-group-heading">

@@ -1240,9 +1240,14 @@ main {
   outline-offset: 2px;
 }
 
-.contact-social-link .icon {
-  width: 21px;
-  height: 21px;
+.contact-brand {
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+
+.contact-address .contact-brand {
+  margin-inline-end: 0.5em;
 }
 
 .contact-file-note {
