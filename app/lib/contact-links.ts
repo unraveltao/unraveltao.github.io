@@ -1,4 +1,4 @@
-export type ContactBrand = 'bilibili' | 'zhihu' | 'github' | 'qq' | 'wechat'
+export type ContactBrand = 'bilibili' | 'zhihu' | 'github' | 'qq' | 'wechat' | 'email'
 
 export type ContactLink = {
   id: string
@@ -11,17 +11,18 @@ export type ContactLink = {
 /** Add only public contact details the author has explicitly approved. */
 export const CONTACT_METHODS: readonly ContactLink[] = [
   {
-    id: 'qq',
-    label: 'QQ',
-    brand: 'qq',
-    handle: '1664236873',
-  },
-  {
     id: 'wechat',
     label: 'WeChat',
     brand: 'wechat',
     handle: 'unravel_tom',
   },
+  {
+    id: 'qq',
+    label: 'QQ',
+    brand: 'qq',
+    handle: '1664236873',
+  },
+  { id: 'email', label: 'Gmail', href: 'mailto:elontom628@gmail.com', brand: 'email' },
 ]
 
 /** Public content and social accounts belong here once their URLs are confirmed. */

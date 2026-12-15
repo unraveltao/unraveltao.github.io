@@ -221,7 +221,7 @@ footer{gap:24px}footer span{margin-right:auto}
 .contact-copy-entry:hover,#aa:hover{background:var(--wash)}
 .elsewhere{border-top:1px solid var(--line);padding:18px 0 10px;flex-wrap:wrap;gap:10px 14px}
 .contact-copy-entry,.elsewhere a{display:inline-flex;align-items:center;gap:7px}
-.contact-copy-entry{min-height:40px}
+.contact-copy-entry{min-height:40px;text-decoration:none}
 .contact-copy-entry:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .contact-brand{flex:none}
 #copy-status{display:block;color:var(--green);min-height:20px}

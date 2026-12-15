@@ -23,6 +23,17 @@ function ContactEntry({ link }: { link: ContactLink }) {
     }
   }
 
+  if (link.href?.startsWith('mailto:')) {
+    return (
+      <li>
+        <a className="contact-copy contact-copy-entry" href={link.href} title="Open a new email">
+          {link.brand && <BrandMark brand={link.brand} />}
+          <span>{link.label}</span>
+        </a>
+      </li>
+    )
+  }
+
   if (link.href) {
     return (
       <li className="contact-social-item">
@@ -63,7 +74,7 @@ function ContactGroup({
   headingLevel: 2 | 3
 }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
-  const isSocialGroup = links.some((link) => !link.handle && link.brand && link.href)
+  const isSocialGroup = links.some((link) => !link.handle && link.brand && link.href?.startsWith('https://'))
   return (
     <section className={`contact-group${isSocialGroup ? ' contact-social-group' : ''}`}>
       <div className="contact-group-heading">
@@ -98,9 +109,6 @@ export function ContactDetails({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
         emptyMessage="Links to my accounts will appear here once confirmed."
         headingLevel={headingLevel}
       />
-      <p className="contact-file-note">
-        Email contact is not available yet. If it becomes available, you can email me and attach files in your mail app.
-      </p>
     </div>
   )
 }
