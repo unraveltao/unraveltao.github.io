@@ -35,8 +35,4 @@ pnpm preview
 
 `pnpm build` includes content validation, TypeScript checks and `pnpm verify:site`. Use `pnpm preview` for the built Garden. `pnpm dev` serves the underlying React pages. For page changes, also inspect narrow layouts, keyboard operation, theme display, and trailing-slash URLs. Do not claim checks that were not run.
 
-The release branch is `main`; `.github/workflows/deploy.yml` deploys the site. Review and stage only files for the current task. Never force-push, use `--no-verify`, or overwrite another person's work. If GitHub HTTPS connectivity fails, use the established SSH remote:
-
-```bash
-git push git@github.com:unraveltao/unraveltao.github.io.git main
-```
+For article releases, follow the [publishing checklist](docs/07-Maintenance.md#publish-writing). Use a pull request by default. The release branch is `main`; `.github/workflows/deploy.yml` deploys to GitHub Pages. Stage only files for the current task. Never force-push, use `--no-verify`, or overwrite another person's work. If GitHub HTTPS fails, use the established SSH remote for the PR branch; changing transport is not permission to push to `main`.
