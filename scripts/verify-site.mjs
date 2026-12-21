@@ -47,6 +47,15 @@ for (const section of ['posts', 'projects']) {
   }
 }
 
+// Synthetic pagination fixtures belong only to the React development server.
+for (const file of readdirSync(join(root, 'assets'), { recursive: true, withFileTypes: true })) {
+  if (!file.isFile() || !file.name.endsWith('.js')) continue
+  const js = readFileSync(join(file.parentPath, file.name), 'utf8')
+  assert.doesNotMatch(js, /Pagination preview article|Temporary preview data: 30 entries/,
+    `Development pagination fixture shipped in ${file.name}`)
+}
+assert.doesNotMatch(read('posts/index.html'), /Pagination preview article|Temporary preview data: 30 entries/)
+
 const feed = Array.from(read('rss.xml').matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>/g), m => m[1])
 assert.deepEqual(feed, catalog.posts.slice(0, 20).map(post => absolute(post.url)), 'RSS differs from the latest published posts')
 console.log(`Verified Garden, ${catalog.posts.length} posts, ${catalog.projects.length} projects and ${feed.length} feed items`)

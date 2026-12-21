@@ -35,7 +35,7 @@ export default function Posts() {
   const publishedPosts = getPublishedPosts()
   const [searchParams, setSearchParams] = useSearchParams()
   const [query, setQuery] = useState('')
-  const previewEnabled = searchParams.get(PREVIEW_PARAM) === '30'
+  const previewEnabled = import.meta.env.DEV && searchParams.get(PREVIEW_PARAM) === '30'
 
   const posts = useMemo(
     () => (previewEnabled ? makePaginationPreview(publishedPosts) : publishedPosts),

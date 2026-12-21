@@ -9,7 +9,7 @@ pnpm build
 pnpm preview
 ```
 
-Open [the local site](http://localhost:4321/). Leave the preview process running while checking the browser. Run another build after a source change. Use `pnpm dev` for React routes and draft previews. Its root page precedes the Garden replacement.
+Open [the local site](http://localhost:4321/). Leave the preview process running while checking the browser. Run another build after a source change. Use `pnpm dev` for React routes and draft previews. Its root page precedes the Garden replacement. The synthetic pagination demo (`/posts/?pagination-preview=30`) is development-only; built previews and production always use published entries.
 
 ## Find the owner of a change
 
