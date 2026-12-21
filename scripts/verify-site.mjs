@@ -51,7 +51,7 @@ for (const section of ['posts', 'projects']) {
 for (const file of readdirSync(join(root, 'assets'), { recursive: true, withFileTypes: true })) {
   if (!file.isFile() || !file.name.endsWith('.js')) continue
   const js = readFileSync(join(file.parentPath, file.name), 'utf8')
-  assert.doesNotMatch(js, /Pagination preview article|Temporary preview data: 30 entries/, 
+  assert.doesNotMatch(js, /Pagination preview article|Temporary preview data: 30 entries/,
     `Development pagination fixture shipped in ${file.name}`)
 }
 assert.doesNotMatch(read('posts/index.html'), /Pagination preview article|Temporary preview data: 30 entries/)
