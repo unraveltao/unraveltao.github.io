@@ -115,3 +115,20 @@ The build concatenates `garden-experience/studio/{model,track,gpu}.js` and `gard
 Use `pnpm build` followed by `pnpm preview` to inspect the integrated homepage. The development server renders the underlying React home before postbuild. Check both workshop themes, direct links, the journal and the canonical feeds. Run `pnpm test` for catalog, shell and key timeline checks.
 
 On direct React routes the postbuild step retains the stylesheet link alongside the inlined CSS. Removing that link triggered a React hydration mismatch. The browser may now request the cacheable stylesheet on first visit. The Garden shell uses its own stylesheet.
+
+## 11. Architecture design workflow
+
+Use this workflow for changes to the content model, rendering boundaries, public routing, integrations, dependency choices, or build and deployment architecture. It is not required as a separate design document for a typo, a routine article release, or an isolated visual fix.
+
+| Stage | Action | Evidence or decision |
+|---|---|---|
+| 1. Define | Describe the actual problem, affected readers or maintainers, constraints and non-goals. | A reproducible problem or concrete requirement, with acceptance criteria. |
+| 2. Inspect | Trace the existing behavior through the architecture map and relevant source. Check ownership, invariants, and published URL compatibility. | Current flow and affected files; distinguish observed facts from assumptions. |
+| 3. Design | Compare a minimal fix with alternatives. Consider complexity, static hosting, failure cases, privacy and regression risk. | A proposed solution, trade-offs, affected contracts and verification plan. |
+| 4. Review | Obtain maintainer agreement before changing a lasting architecture decision. Record significant decisions in an ADR; update the [decision index](06-Decision-Log.md). | Reviewed decision; clear scope and acceptance criteria. |
+| 5. Implement | Make a focused change on a PR branch. Update affected requirements, architecture or design documents when their contract changes. | Reviewable diff and tests for the changed behavior. |
+| 6. Verify and release | Run the required [CI workflow](../.github/workflows/ci.yml), review applicable preview behavior, and use the [release and recovery guide](07-Maintenance.md#release-and-recovery). | Successful required check and, after deployment, verified production artifact and behavior. |
+
+An ADR records the reason for a lasting decision, not every task. Include context, chosen option, rejected alternatives where meaningful, consequences, and how to verify the result. If the decision changes, append a superseding ADR instead of rewriting history. Follow [repository instructions](../AGENTS.md).
+
+Architecture design and CI/CD have different roles: design decides what should be built and why; CI/CD validates the implementation, builds the artifact, deploys it, and reads back the result. A green pipeline is not approval of the design, and an approved design is not proof of a successful deployment.
