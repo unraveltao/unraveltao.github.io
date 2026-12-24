@@ -66,7 +66,7 @@ pnpm preview
 
 - [文档索引](00-Project-Overview.md)
 - [维护与文章发布](07-Maintenance.md#publish-writing)
-- [部署与故障恢复](07-Maintenance.md#release-and-recovery) · [部署工作流](../.github/workflows/deploy.yml)
+- [部署与故障恢复](07-Maintenance.md#release-and-recovery) · [部署工作流](../.github/workflows/ci.yml)
 - [技术架构](04-Technical-Architecture.md) · [设计系统](03-Design-System.md)
 - [测试验收指南](../tests/README.md) · [仓库协作规则](../AGENTS.md)
 
