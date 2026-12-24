@@ -1,51 +1,64 @@
 <div align="center">
 
-<img src="public/assets/unravel-readme-banner.gif" alt="UNRAVEL — Beyond Boundaries, with cascading green binary rain" width="100%">
+<img src="public/assets/unravel-readme-banner.gif" alt="UNRAVEL — Beyond Boundaries" width="100%">
 
-<h1>Projects &amp; Writing</h1>
+<h1>🌱 Digital Garden</h1>
 
-<p><strong>A personal blog and project portfolio.</strong></p>
-<p>Projects show what I build. Writing records what I learn and why.</p>
+<p><strong>Let Ideas Grow.</strong></p>
+<p>I’m unraveltao. I write about what I learn and build tools along the way.</p>
 
 <p>
-  🏠 <a href="https://unraveltao.github.io/">Website</a> &nbsp;·&nbsp;
-  ✍️ <a href="https://unraveltao.github.io/posts/">Writing</a> &nbsp;·&nbsp;
-  🧪 <a href="https://unraveltao.github.io/projects/">Projects</a> &nbsp;·&nbsp;
-  🌏 <a href="docs/README.zh-CN.md">简体中文</a>
+  <a href="https://unraveltao.github.io/">🏡 Home</a> ·
+  <a href="https://unraveltao.github.io/#/writing/">✍️ Writing</a> ·
+  <a href="https://unraveltao.github.io/#/personal-os/">🧠 Personal OS</a> ·
+  <a href="https://unraveltao.github.io/#/projects/">🛠️ Projects</a> ·
+  <a href="https://unraveltao.github.io/#/memory/">📓 Open Memory</a>
 </p>
+<p><a href="docs/README.zh-CN.md">简体中文</a> · <a href="https://unraveltao.github.io/rss.xml">RSS</a> · <a href="https://unraveltao.github.io/contact/">Contact</a></p>
 
 </div>
 
-<h2 align="center">🧭 Explore</h2>
+## 🌿 Explore the garden
 
-The [Digital Garden](https://unraveltao.github.io/) opens with a seasonal scene or a 3D workspace. Try [Geeker](https://unraveltao.github.io/?theme=geeker&time=day) or [Hacker](https://unraveltao.github.io/?theme=hacker&time=night). Turn on sound to hear the keys. [Open Memory](https://unraveltao.github.io/#/memory/) shows the last ten calendar days of public journal entries from a separate repository.
+An interactive personal website for writing, learning, building and remembering. The homepage brings together the latest writing, selected projects and a 3D scene you can explore.
 
-<h3 align="center">✍️ Writing</h3>
+| Destination | What you will find |
+| --- | --- |
+| ✍️ [Writing](https://unraveltao.github.io/#/writing/) | Published essays, technical notes and reflections, searchable and filterable by category and year. |
+| 🧠 [Personal OS](https://unraveltao.github.io/#/personal-os/) | Ideas, reflections and reusable methods, organized into reading paths. |
+| 🛠️ [Projects](https://unraveltao.github.io/#/projects/) | Selected engineering projects, their purpose and links to their source. |
+| 📓 [Open Memory](https://unraveltao.github.io/#/memory/) | Recent public journal entries from a separate [OpenMemory repository](https://github.com/unraveltao/OpenMemory). |
 
-Start with **[Hello World](https://unraveltao.github.io/posts/hello-world/)** — a return to programming and blogging, and a reflection on how AI changed the author's approach to making things.
+### 🎨 Six ways to visit
 
-Browse the four writing paths in [Personal OS](https://unraveltao.github.io/personal-os/):
+[🌸 Spring](https://unraveltao.github.io/?theme=spring) · [☀️ Summer](https://unraveltao.github.io/?theme=summer) · [🍂 Autumn](https://unraveltao.github.io/?theme=autumn) · [❄️ Winter](https://unraveltao.github.io/?theme=winter) · [💻 Geeker](https://unraveltao.github.io/?theme=geeker&time=day) · [⌨️ Hacker](https://unraveltao.github.io/?theme=hacker&time=night)
 
-<p align="center">
-  💭 <a href="https://unraveltao.github.io/personal-os/thinking/">Thinking</a> ·
-  🔎 <a href="https://unraveltao.github.io/personal-os/review/">Review</a> ·
-  🧰 <a href="https://unraveltao.github.io/personal-os/skill/">Skill</a> ·
-  📝 <a href="https://unraveltao.github.io/personal-os/log/">Log</a>
-</p>
+Explore the seasonal garden or the interactive workspaces. Change daylight, drag to look around, explore in 3D, and enable sound if you wish. On article pages, adjust reading preferences using the Aa control.
 
-<p align="center"><sub>Ideas · reflection · reusable methods · project notes</sub></p>
+## ✍️ Writing & Personal OS
 
-<h3 align="center">🛠️ Projects</h3>
+| Reading path | Focus |
+| --- | --- |
+| 💭 [Thinking](https://unraveltao.github.io/#/writing/thinking/) | Ideas, perspectives and principles that shape decisions. |
+| 🔎 [Review](https://unraveltao.github.io/#/writing/review/) | Reflections on real practice and what can change. |
+| 🧩 [Skill](https://unraveltao.github.io/#/writing/skill/) | Reusable methods, workflows and practical notes. |
+| 📓 [Open Memory](https://unraveltao.github.io/#/memory/) | Today and the preceding nine calendar days of public journals (Asia/Shanghai). |
 
-| Project | What it is |
-|---|---|
-| 🧠 **[Computer Science Atlas](https://unraveltao.github.io/projects/computer-science-atlas/)** · [source](https://github.com/unraveltao/Computer-Science-Atlas) | A growing, linked map of computer science topics. |
-| 🪟 **[Lattice](https://unraveltao.github.io/projects/lattice/)** · [source](https://github.com/unraveltao/Lattice) | A Windows desktop platform for web widgets, plugins, permissions, and agent workflows. |
-| 🧩 **[Skills](https://unraveltao.github.io/projects/skills/)** · [source](https://github.com/unraveltao/Skills) | Installable Agent Skills for learning, research, engineering, and repeatable tasks. |
+The Garden links the journal in place of Log. Existing [Log posts](https://unraveltao.github.io/personal-os/log/) remain available in the article archive. Use the [direct writing archive](https://unraveltao.github.io/posts/) and direct article URLs for permanent references.
 
-<h2 align="center">🚀 Run locally</h2>
+## 🛠️ Selected projects
 
-Use **Node.js 22** and **pnpm 9**. From the repository root, run the following to see the deployed homepage locally.
+| Project | Purpose | Source |
+| --- | --- | --- |
+| [Lattice](https://unraveltao.github.io/#/projects/lattice/) | A Windows desktop platform for web widgets, plugins, permissions and agent workflows. | [GitHub](https://github.com/unraveltao/Lattice) |
+| [Computer Science Atlas](https://unraveltao.github.io/#/projects/computer-science-atlas/) | An open, interconnected map of computer science knowledge. | [GitHub](https://github.com/unraveltao/Computer-Science-Atlas) |
+| [Skills](https://unraveltao.github.io/#/projects/skills/) | Independently installable Agent Skills for learning, research, engineering and repeatable tasks. | [GitHub](https://github.com/unraveltao/Skills) |
+
+## ⚙️ Development
+
+The site uses React 19, React Router 7, Vite 8, TypeScript and Velite. The build prerenders direct article and project URLs, generates the interactive Garden homepage, and validates the resulting static site.
+
+Use Node.js 22 and pnpm 9:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -54,36 +67,27 @@ pnpm build
 pnpm preview
 ```
 
-Open [localhost:4321](http://localhost:4321/). Rebuild after editing Garden files. For fast feedback on React pages or draft posts, run `pnpm dev` and visit [localhost:5173/posts/](http://localhost:5173/posts/). The development server shows the React homepage before the build replaces it with Digital Garden.
+Open [localhost:4321](http://localhost:4321/) to see the built Garden. For React pages and local draft previews, use `pnpm dev` and [localhost:5173/posts/](http://localhost:5173/posts/).
 
 <details>
-<summary>📦 Technology and content format</summary>
+<summary>📚 Maintenance and documentation</summary>
 
-Velite processes Markdown Posts and MDX Projects. React Router 7 prerenders the direct URLs with React 19 and Vite 8. The final build creates the interactive homepage from the published catalog, then checks the output. Run `pnpm verify:site` to repeat those checks without rebuilding.
-
-New Posts go in `content/posts/<slug>/index.md`. Existing MDX Posts still work. Projects use `content/projects/<slug>/index.mdx`. See the [maintenance guide](docs/07-Maintenance.md) for file ownership, publication and troubleshooting.
-
-</details>
-
-<details>
-<summary>📚 Project documentation</summary>
-
-- [Maintenance guide](docs/07-Maintenance.md)
-- [Project overview](docs/00-Project-Overview.md)
-- [Repository instructions](AGENTS.md)
-- [Product requirements](docs/02-Product-Requirements.md)
+- [Maintenance and publishing](docs/07-Maintenance.md)
+- [Documentation index](docs/00-Project-Overview.md)
+- [Architecture](docs/04-Technical-Architecture.md)
 - [Design system](docs/03-Design-System.md)
-- [Technical architecture](docs/04-Technical-Architecture.md)
-- [Decision log](docs/06-Decision-Log.md)
-- [中文说明](docs/README.zh-CN.md)
+- [Test guide](tests/README.md)
+- [Repository instructions](AGENTS.md)
+
+New Posts use `content/posts/<slug>/index.md` (legacy MDX remains supported); Projects use `content/projects/<slug>/index.mdx`. The Garden is built from `garden-experience/`. Public journals are published separately through [OpenMemory](https://github.com/unraveltao/OpenMemory/blob/main/FEED.md).
+
+GitHub Actions checks changes; GitHub Pages hosts the production site and Vercel provides branch/PR previews. This is a personally maintained public website for reference, not a supported starter template or a repository accepting code contributions.
 
 </details>
 
-<details>
-<summary>🌱 Maintenance and deployment</summary>
+---
 
-GitHub Actions runs `pnpm test` and `pnpm build` for pull requests and pushes to `main`. Pushes to `main` deploy the static site to GitHub Pages. Vercel provides preview deployments for branch and pull request review.
-
-This is a personally maintained website. The repository is public for transparency and reference; it does not accept code contributions and is not a supported starter template.
-
-</details>
+<div align="center">
+  <p>Let ideas grow. Build what matters.</p>
+  <sub>unraveltao · 以代码炼道</sub>
+</div>
