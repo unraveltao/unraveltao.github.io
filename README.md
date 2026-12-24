@@ -1,51 +1,55 @@
 <div align="center">
 
-<img src="public/assets/unravel-readme-banner.gif" alt="UNRAVEL — Beyond Boundaries, with cascading green binary rain" width="100%">
+<img src="public/assets/unravel-readme-banner.gif" alt="UNRAVEL — Beyond Boundaries" width="100%">
 
-<h1>Projects &amp; Writing</h1>
+# Personal Blog
 
-<p><strong>A personal blog and project portfolio.</strong></p>
-<p>Projects show what I build. Writing records what I learn and why.</p>
+Engineering, learning, and independent development.
 
-<p>
-  🏠 <a href="https://unraveltao.github.io/">Website</a> &nbsp;·&nbsp;
-  ✍️ <a href="https://unraveltao.github.io/posts/">Writing</a> &nbsp;·&nbsp;
-  🧪 <a href="https://unraveltao.github.io/projects/">Projects</a> &nbsp;·&nbsp;
-  🌏 <a href="docs/README.zh-CN.md">简体中文</a>
-</p>
+[Visit the blog](https://unraveltao.github.io/) · [Writing](https://unraveltao.github.io/#/writing/) · [Personal OS](https://unraveltao.github.io/#/personal-os/) · [Projects](https://unraveltao.github.io/#/projects/) · [Open Memory](https://unraveltao.github.io/#/memory/)
+
+[简体中文](docs/README.zh-CN.md) · [RSS](https://unraveltao.github.io/rss.xml) · [Contact](https://unraveltao.github.io/contact/)
 
 </div>
 
-<h2 align="center">🧭 Explore</h2>
+## Writing
 
-The [Digital Garden](https://unraveltao.github.io/) opens with a seasonal scene or a 3D workspace. Try [Geeker](https://unraveltao.github.io/?theme=geeker&time=day) or [Hacker](https://unraveltao.github.io/?theme=hacker&time=night). Turn on sound to hear the keys. [Open Memory](https://unraveltao.github.io/#/memory/) shows the last ten calendar days of public journal entries from a separate repository.
+I write about software engineering, computer science, the tools I build, and what I learn through practice.
 
-<h3 align="center">✍️ Writing</h3>
+- [Thinking](https://unraveltao.github.io/#/writing/thinking/) — Ideas and perspectives.
+- [Review](https://unraveltao.github.io/#/writing/review/) — Reflections on practice.
+- [Skill](https://unraveltao.github.io/#/writing/skill/) — Methods and workflows.
+- [Open Memory](https://unraveltao.github.io/#/memory/) — Recent entries from my [public journal](https://github.com/unraveltao/OpenMemory).
 
-Start with **[Hello World](https://unraveltao.github.io/posts/hello-world/)** — a return to programming and blogging, and a reflection on how AI changed the author's approach to making things.
+The [Log archive](https://unraveltao.github.io/personal-os/log/) remains available. For permanent references, use the [direct article archive](https://unraveltao.github.io/posts/).
 
-Browse the four writing paths in [Personal OS](https://unraveltao.github.io/personal-os/):
+[Computer Science Atlas](https://unraveltao.github.io/Computer-Science-Atlas/) is a separate, growing knowledge map.
 
-<p align="center">
-  💭 <a href="https://unraveltao.github.io/personal-os/thinking/">Thinking</a> ·
-  🔎 <a href="https://unraveltao.github.io/personal-os/review/">Review</a> ·
-  🧰 <a href="https://unraveltao.github.io/personal-os/skill/">Skill</a> ·
-  📝 <a href="https://unraveltao.github.io/personal-os/log/">Log</a>
-</p>
+## Selected work
 
-<p align="center"><sub>Ideas · reflection · reusable methods · project notes</sub></p>
+**[Lattice](https://github.com/unraveltao/Lattice)**
 
-<h3 align="center">🛠️ Projects</h3>
+A Windows desktop platform with installable web widgets, permissions, and agent workflows. [Releases](https://github.com/unraveltao/Lattice/releases) · [Architecture](https://github.com/unraveltao/Lattice/blob/main/docs/ARCHITECTURE.md)
 
-| Project | What it is |
-|---|---|
-| 🧠 **[Computer Science Atlas](https://unraveltao.github.io/projects/computer-science-atlas/)** · [source](https://github.com/unraveltao/Computer-Science-Atlas) | A growing, linked map of computer science topics. |
-| 🪟 **[Lattice](https://unraveltao.github.io/projects/lattice/)** · [source](https://github.com/unraveltao/Lattice) | A Windows desktop platform for web widgets, plugins, permissions, and agent workflows. |
-| 🧩 **[Skills](https://unraveltao.github.io/projects/skills/)** · [source](https://github.com/unraveltao/Skills) | Installable Agent Skills for learning, research, engineering, and repeatable tasks. |
+**[Unravel Skills](https://github.com/unraveltao/Skills)**
 
-<h2 align="center">🚀 Run locally</h2>
+Independently installable Agent Skills for learning, engineering and everyday automation. [Live catalog](https://unraveltao.github.io/Skills/skills/) · [Installation guide](https://unraveltao.github.io/Skills/docs/getting-started/installation/)
 
-Use **Node.js 22** and **pnpm 9**. From the repository root, run the following to see the deployed homepage locally.
+**[AutoCopy](https://github.com/unraveltao/Automated-Copywriting)**
+
+A Markdown-to-publication workflow with a resumable queue and HTML reports, developed for a real multi-platform publishing operation. Its browser automation is platform-dependent.
+
+## The website
+
+Digital Garden is the blog's interactive homepage, with seasonal scenes and two workspaces.
+
+[Spring](https://unraveltao.github.io/?theme=spring) · [Summer](https://unraveltao.github.io/?theme=summer) · [Autumn](https://unraveltao.github.io/?theme=autumn) · [Winter](https://unraveltao.github.io/?theme=winter) · [Geeker](https://unraveltao.github.io/?theme=geeker&time=day) · [Hacker](https://unraveltao.github.io/?theme=hacker&time=night)
+
+## Development
+
+React · React Router · Vite · TypeScript · Velite
+
+Use Node.js 22 and pnpm 9.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -54,36 +58,16 @@ pnpm build
 pnpm preview
 ```
 
-Open [localhost:4321](http://localhost:4321/). Rebuild after editing Garden files. For fast feedback on React pages or draft posts, run `pnpm dev` and visit [localhost:5173/posts/](http://localhost:5173/posts/). The development server shows the React homepage before the build replaces it with Digital Garden.
+Open [localhost:4321](http://localhost:4321/) to view the built site. For React pages and local draft previews, use `pnpm dev`.
 
-<details>
-<summary>📦 Technology and content format</summary>
+Production is hosted on GitHub Pages, with Vercel previews for branches and pull requests.
 
-Velite processes Markdown Posts and MDX Projects. React Router 7 prerenders the direct URLs with React 19 and Vite 8. The final build creates the interactive homepage from the published catalog, then checks the output. Run `pnpm verify:site` to repeat those checks without rebuilding.
+## Documentation
 
-New Posts go in `content/posts/<slug>/index.md`. Existing MDX Posts still work. Projects use `content/projects/<slug>/index.mdx`. See the [maintenance guide](docs/07-Maintenance.md) for file ownership, publication and troubleshooting.
+- [Documentation index](docs/00-Project-Overview.md)
+- [Maintenance and publishing](docs/07-Maintenance.md#publish-writing)
+- [Deployment and recovery](docs/07-Maintenance.md#release-and-recovery) · [Deployment workflow](.github/workflows/ci.yml)
+- [Technical architecture](docs/04-Technical-Architecture.md) · [Design system](docs/03-Design-System.md)
+- [Verification guide](tests/README.md) · [Repository instructions](AGENTS.md)
 
-</details>
-
-<details>
-<summary>📚 Project documentation</summary>
-
-- [Maintenance guide](docs/07-Maintenance.md)
-- [Project overview](docs/00-Project-Overview.md)
-- [Repository instructions](AGENTS.md)
-- [Product requirements](docs/02-Product-Requirements.md)
-- [Design system](docs/03-Design-System.md)
-- [Technical architecture](docs/04-Technical-Architecture.md)
-- [Decision log](docs/06-Decision-Log.md)
-- [中文说明](docs/README.zh-CN.md)
-
-</details>
-
-<details>
-<summary>🌱 Maintenance and deployment</summary>
-
-GitHub Actions runs `pnpm test` and `pnpm build` for pull requests and pushes to `main`. Pushes to `main` deploy the static site to GitHub Pages. Vercel provides preview deployments for branch and pull request review.
-
-This is a personally maintained website. The repository is public for transparency and reference; it does not accept code contributions and is not a supported starter template.
-
-</details>
+This repository is public for reference, not a supported starter template or a repository accepting code contributions.
