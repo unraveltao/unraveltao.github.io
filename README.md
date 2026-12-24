@@ -66,7 +66,7 @@ Production is hosted on GitHub Pages, with Vercel previews for branches and pull
 
 - [Documentation index](docs/00-Project-Overview.md)
 - [Maintenance and publishing](docs/07-Maintenance.md#publish-writing)
-- [Deployment and recovery](docs/07-Maintenance.md#release-and-recovery) · [Deployment workflow](.github/workflows/deploy.yml)
+- [Deployment and recovery](docs/07-Maintenance.md#release-and-recovery) · [Deployment workflow](.github/workflows/ci.yml)
 - [Technical architecture](docs/04-Technical-Architecture.md) · [Design system](docs/03-Design-System.md)
 - [Verification guide](tests/README.md) · [Repository instructions](AGENTS.md)
 
