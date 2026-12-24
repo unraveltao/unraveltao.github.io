@@ -42,13 +42,13 @@ Keep the directory structure shallow. Keep page-private logic with its page unti
 
 The content model has two entities: Post and Project. Posts are stored as `content/posts/<slug>/index.md`; the loader also accepts legacy `index.mdx` Posts, but a directory must not contain both. Projects remain at `content/projects/<slug>/index.mdx`. A Post's required category is registered in `content/post-categories.json`; Personal OS category pages use it to group writing. Series are derived from separate Post metadata. Velite validates frontmatter and emits build-time JSON and rendered HTML. Pages read content only through `app/lib/content.ts`; do not duplicate publication filtering in routes or components.
 
-`pnpm build` runs Velite, cross-file validation, React Router type generation, TypeScript, prerendering, postbuild processing and output verification. Any failure stops the build. `pnpm test` runs the Node built-in test suite for content rules, documentation links, Garden integration and key sequences. The deployment workflow runs on pushes to `main` and can also be triggered manually.
+`pnpm build` runs Velite, cross-file validation, React Router type generation, TypeScript, prerendering, postbuild processing and output verification. Any failure stops the build. `pnpm test` runs the Node built-in test suite for content rules, documentation links, Garden integration and key sequences. The [CI workflow](../.github/workflows/ci.yml) verifies PRs and performs a single build on pushes to `main` (or a manual run on `main`). It deploys only the verified artifact, then compares the live release manifest and public routes/indexes with the expected commit and hashes. Non-main runs never deploy production.
 
 Published Posts are selected by `app/lib/publish.ts`: not drafts, with a date no later than the current date in Asia/Shanghai. Development mode may show drafts and future-dated Posts. Production builds exclude draft Projects. The Post, Project, and Series detail routes are derived from published content; static routes are listed in `react-router.config.ts`.
 
 ## 3. Deployment and URL behavior
 
-GitHub Actions uses Node.js 22 and pnpm 9 to build and deploy `build/client/` to GitHub Pages. No separate deployment service is required.
+GitHub Actions uses Node.js 22 and pnpm 9 to build and deploy `build/client/` to GitHub Pages. The `verify` check is required on PRs to `main`; production deployment uses the same verified artifact and a commit-specific `release.json` readback. Vercel remains a preview, not publication evidence.
 
 All public URLs use trailing slashes. `app/lib/seo.ts` normalizes canonical URLs; article structured data follows the same convention. The site URL comes from `app/lib/site.json`; RSS and sitemap generation use that configuration. When adding a static route, register it in both `app/routes.ts` and the prerender list in `react-router.config.ts`. Posts, Projects, and Series pages are generated from content. `/personal-os/` and one `/personal-os/:category/` page per entry in `content/post-categories.json` are prerendered; each detail page filters published Posts through their required category metadata. `/contact/` is a static page backed by `app/lib/contact-links.ts`; it does not add a content entity. Legacy Workshop and Workflow routes remain available.
 
@@ -115,3 +115,20 @@ The build concatenates `garden-experience/studio/{model,track,gpu}.js` and `gard
 Use `pnpm build` followed by `pnpm preview` to inspect the integrated homepage. The development server renders the underlying React home before postbuild. Check both workshop themes, direct links, the journal and the canonical feeds. Run `pnpm test` for catalog, shell and key timeline checks.
 
 On direct React routes the postbuild step retains the stylesheet link alongside the inlined CSS. Removing that link triggered a React hydration mismatch. The browser may now request the cacheable stylesheet on first visit. The Garden shell uses its own stylesheet.
+
+## 11. Architecture design workflow
+
+Use this workflow for changes to the content model, rendering boundaries, public routing, integrations, dependency choices, or build and deployment architecture. It is not required as a separate design document for a typo, a routine article release, or an isolated visual fix.
+
+| Stage | Action | Evidence or decision |
+|---|---|---|
+| 1. Define | Describe the actual problem, affected readers or maintainers, constraints and non-goals. | A reproducible problem or concrete requirement, with acceptance criteria. |
+| 2. Inspect | Trace the existing behavior through the architecture map and relevant source. Check ownership, invariants, and published URL compatibility. | Current flow and affected files; distinguish observed facts from assumptions. |
+| 3. Design | Compare a minimal fix with alternatives. Consider complexity, static hosting, failure cases, privacy and regression risk. | A proposed solution, trade-offs, affected contracts and verification plan. |
+| 4. Review | Obtain maintainer agreement before changing a lasting architecture decision. Record significant decisions in an ADR; update the [decision index](06-Decision-Log.md). | Reviewed decision; clear scope and acceptance criteria. |
+| 5. Implement | Make a focused change on a PR branch. Update affected requirements, architecture or design documents when their contract changes. | Reviewable diff and tests for the changed behavior. |
+| 6. Verify and release | Run the required [CI workflow](../.github/workflows/ci.yml), review applicable preview behavior, and use the [release and recovery guide](07-Maintenance.md#release-and-recovery). | Successful required check and, after deployment, verified production artifact and behavior. |
+
+An ADR records the reason for a lasting decision, not every task. Include context, chosen option, rejected alternatives where meaningful, consequences, and how to verify the result. If the decision changes, append a superseding ADR instead of rewriting history. Follow [repository instructions](../AGENTS.md).
+
+Architecture design and CI/CD have different roles: design decides what should be built and why; CI/CD validates the implementation, builds the artifact, deploys it, and reads back the result. A green pipeline is not approval of the design, and an approved design is not proof of a successful deployment.
