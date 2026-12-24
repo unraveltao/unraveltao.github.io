@@ -10,9 +10,20 @@ on:
 permissions:
   contents: read
 
+# Serialize main builds through the production readback. PRs can supersede older PR checks.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('blog-pr-{0}', github.event.pull_request.number) || format('blog-release-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      manifest_sha256: ${{ steps.release.outputs.manifest_sha256 }}
     steps:
       - uses: actions/checkout@v7
       - name: Setup pnpm
@@ -28,5 +39,43 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Test
         run: pnpm test
-      - name: Build
+      - name: Build and validate output
         run: pnpm build
+      - name: Prepare exact release manifest
+        id: release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: node scripts/release-check.mjs prepare
+      - name: Configure Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+      - name: Upload verified artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/client
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v5
+      - uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Verify production release
+        env:
+          EXPECTED_MANIFEST_SHA: ${{ needs.verify.outputs.manifest_sha256 }}
+        run: node scripts/release-check.mjs verify

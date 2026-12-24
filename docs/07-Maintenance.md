@@ -42,10 +42,10 @@ The journal is independent. Its public feed includes today and the preceding nin
 | A direct article reports React error 418 | Inspect the generated stylesheet link and matching CSS asset. This was one confirmed cause. Recheck the browser console after hydration |
 | Recent entries are missing or stale | Inspect [publisher runs](https://github.com/unraveltao/OpenMemory/actions/workflows/recent.yml), then the public index. Use Retry or the original GitHub link if a body fails verification |
 | Windows reports `#module-sync-enabled` during type generation | Reproduce with the same lockfile in a short checkout before considering dependency changes |
-| Commit is merged but the old site remains | Check the commit SHA in [Pages deployments](https://github.com/unraveltao/unraveltao.github.io/actions/workflows/deploy.yml). CI success alone does not establish a successful deployment |
+| Commit is merged but the old site remains | Check the commit SHA in [CI release runs](https://github.com/unraveltao/unraveltao.github.io/actions/workflows/ci.yml). CI success alone does not establish a successful deployment |
 
 ## Release and recovery
 
-Review the diff, [automated checks](../tests/README.md) and Vercel preview for the same commit. Merging to `main` starts CI and Pages deployment. Verify the [homepage](https://unraveltao.github.io/), one direct Post, one Project, [RSS](https://unraveltao.github.io/rss.xml) and [sitemap](https://unraveltao.github.io/sitemap-index.xml) after deployment.
+Review the diff, [automated checks](../tests/README.md) and Vercel preview for the same commit. Merging to `main` starts one workflow: test, validate and build once; upload the verified `build/client/` artifact; deploy; compare `/release.json` and all sitemap routes, catalog, RSS and sitemap files with the expected commit and SHA-256 hashes. PRs never deploy production. The production readback retries boundedly for CDN propagation. If readback fails, diagnose before retrying the workflow; do not mark Notion Published or assume rollback. Verify the [homepage](https://unraveltao.github.io/), one direct Post, one Project, [RSS](https://unraveltao.github.io/rss.xml) and [sitemap](https://unraveltao.github.io/sitemap-index.xml) after deployment.
 
 For a transient runner failure, inspect the logs before retrying the failed job. If a released change breaks the site, identify the offending commit and prepare a revert PR. Verify the preview and preservation of newer writing before merging. Avoid rewriting the branch history.

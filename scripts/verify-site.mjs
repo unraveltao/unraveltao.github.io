@@ -5,6 +5,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { checkRenderedPost } from './lib/rendered-post-rules.mjs'
+
 const root = fileURLToPath(new URL('../build/client/', import.meta.url))
 const site = JSON.parse(readFileSync(new URL('../app/lib/site.json', import.meta.url), 'utf8'))
 const absolute = path => new URL(path, site.url).href
@@ -56,6 +58,16 @@ for (const file of readdirSync(join(root, 'assets'), { recursive: true, withFile
 }
 assert.doesNotMatch(read('posts/index.html'), /Pagination preview article|Temporary preview data: 30 entries/)
 
+const renderedPosts = JSON.parse(readFileSync(new URL('../.velite/posts.json', import.meta.url), 'utf8'))
+const readTarget = file => {
+  const target = join(root, file)
+  if (!statSync(target, { throwIfNoEntry: false })?.isFile()) return undefined
+  return file.endsWith('.html') ? readFileSync(target, 'utf8') : ''
+}
+const publishedSlugs = new Set(catalog.posts.map(post => post.slug))
+const bodyProblems = renderedPosts.filter(post => publishedSlugs.has(post.slug))
+  .flatMap(post => checkRenderedPost(post.html, '/posts/' + post.slug + '/', site.url, readTarget))
+assert.equal(bodyProblems.length, 0, bodyProblems.join('\n'))
 const feed = Array.from(read('rss.xml').matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>/g), m => m[1])
 assert.deepEqual(feed, catalog.posts.slice(0, 20).map(post => absolute(post.url)), 'RSS differs from the latest published posts')
 console.log(`Verified Garden, ${catalog.posts.length} posts, ${catalog.projects.length} projects and ${feed.length} feed items`)
