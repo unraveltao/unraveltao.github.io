@@ -89,7 +89,7 @@ Label code fences with their language. Give images descriptive alt text. Use com
 
 ### 5.5 Validation
 
-Review Velite diagnostics even when the process exits successfully. Cross-file checks cover duplicate series order, unknown series, more than one published featured Post, and `updated` earlier than `date`; these rules are maintained in `scripts/lib/content-rules.mjs` with regression tests. The content validator accepts one source file per Post (`index.md` or `index.mdx`) and reports duplicate files. Custom slug collisions, body heading hierarchy, internal-link trailing slashes, and image references are not all checked automatically in the current baseline. Legacy MDX syntax, whether an image matches its alt text, factual accuracy, and typos require human review.
+Review Velite diagnostics even when the process exits successfully. Cross-file checks cover duplicate series order, unknown series, more than one published featured Post, and `updated` earlier than `date`; these rules are maintained in `scripts/lib/content-rules.mjs` with regression tests. The content validator accepts one source file per Post (`index.md` or `index.mdx`) and reports duplicate files. Source checks enforce chapter numbering, H1 and heading hierarchy, fenced code labels and private Notion references. Built output checks rendered heading hierarchy, same-site route slashes, local link/anchor targets and images with alt text. External sites and the independent OpenMemory deployment are not fetched during build. Custom slug collisions still require review. Legacy MDX syntax, whether an image matches its alt text, factual accuracy, and typos require human review.
 
 ## 6. Quality criteria
 

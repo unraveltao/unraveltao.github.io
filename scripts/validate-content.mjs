@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 
 import { FieldError, parseScalarFields, checkAll } from './lib/content-rules.mjs';
 
+import { checkPostBody } from './lib/post-body-rules.mjs';
+
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const POSTS_DIR = join(ROOT, 'content', 'posts');
 const SERIES_FILE = join(ROOT, 'content', 'series.json');
@@ -43,7 +45,7 @@ async function loadPosts() {
     const [{ name, raw }] = found;
     const rel = `content/posts/${dir.name}/${name}`;
     try {
-      posts.push({ slug: dir.name, file: rel, data: parseScalarFields(raw) });
+      posts.push({ slug: dir.name, file: rel, data: parseScalarFields(raw), raw });
     } catch (err) {
       if (!(err instanceof FieldError)) throw err;
       parseErrors.push({ files: [rel], message: err.message });
@@ -70,7 +72,7 @@ async function main() {
     process.exit(1);
   }
 
-  const problems = checkAll(posts, seriesRegistry);
+  const problems = [...checkAll(posts, seriesRegistry), ...posts.flatMap(post => checkPostBody(post.raw, post.file))];
 
   if (problems.length > 0) {
     report(`内容校验失败（${problems.length} 处）：`, problems);
