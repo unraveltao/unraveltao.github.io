@@ -64,6 +64,8 @@ Production is hosted on GitHub Pages, with Vercel previews for branches and pull
 
 ## Documentation
 
+Active engineering retired on 2026-12-26. The blog remains online. See the [engineering archive and restart guide](ARCHIVE.md).
+
 - [Documentation index](docs/00-Project-Overview.md)
 - [Maintenance and publishing](docs/07-Maintenance.md#publish-writing)
 - [Deployment and recovery](docs/07-Maintenance.md#release-and-recovery) · [Deployment workflow](.github/workflows/ci.yml)

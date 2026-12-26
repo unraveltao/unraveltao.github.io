@@ -2,6 +2,8 @@
 
 [English README](../README.md) · [中文说明](README.zh-CN.md) · [Repository instructions](../AGENTS.md) · [Glossary](../GLOSSARY.md)
 
+For the verified retirement baseline and instructions to resume engineering, start with the [project archive](../ARCHIVE.md).
+
 ## Product and design
 
 - [Project scope](01-Project-Brief.md) — Purpose, editorial goals and boundaries.

@@ -1,12 +1,14 @@
 # Maintenance Plan
 
-> Updated on 2026-12-14. The Blog is a small, personally maintained static website. This document describes maintenance policy, not a feature roadmap or release schedule.
+> Active engineering retired on 2026-12-26. The [archive](../ARCHIVE.md) records the baseline and restart checks. Approved writing can continue through the [publishing checklist](07-Maintenance.md#publish-writing).
 
 ## Current maintenance approach
 
 The original documentation closeout was tracked under Linear milestone M6. The published Garden and direct React routes now share the same build. Review both surfaces when changing shared themes, navigation or content.
 
-Keep the site small. Reopen implementation work for a reproducible bug, a clear usability problem, or a concrete author or reader need. Do not add features to fill a roadmap.
+Keep the site small. Reopen engineering with the owner for a reproducible defect, a security or delivery risk, or a concrete author or reader need. Publishing an article alone does not reopen the backlog.
+
+Routine npm and GitHub Actions version PRs are paused through two zero limits in [Dependabot configuration](../.github/dependabot.yml). Security updates use separate repository settings. Check those settings independently when resuming maintenance.
 
 ## Tracking changes
 
